@@ -441,24 +441,6 @@ export function ReportBook3D() {
       return { g, geo, basePos, t: -1 };
     });
 
-    // Thin matte paper stack backing (replaces thick cardboard boxes)
-    const paperEdgeMat = new THREE.MeshStandardMaterial({
-      color: 0xebe6dc,
-      roughness: 0.95,
-      metalness: 0.0,
-      side: THREE.DoubleSide,
-    });
-    const rb = new THREE.Mesh(
-      new THREE.PlaneGeometry(W, H).translate(W / 2, 0, 0),
-      paperEdgeMat
-    );
-    const lb = new THREE.Mesh(
-      new THREE.PlaneGeometry(W, H).translate(-W / 2, 0, 0),
-      paperEdgeMat
-    );
-    rb.position.z = lb.position.z = -0.012;
-    inner.add(rb, lb);
-
     const sc = document.createElement('canvas');
     sc.width = sc.height = 256;
     const sx = sc.getContext('2d')!;
@@ -593,8 +575,8 @@ export function ReportBook3D() {
 
       // Bigger Hero book on desktop; clean upper-stage book on mobile portrait (never clipped behind navbar)
       const sH = pt ? Math.min(0.64, (vw * 0.5) / W) : Math.min(1.28, (vh * 0.66) / H);
-      const sS = pt ? Math.min(0.46, (vw * 0.82) / (2 * W)) : Math.min(0.95, (vw * 0.24) / W);
-      const sd = pt ? 0 : vw / 2 - W * sS - 0.35;
+      const sS = pt ? Math.min(0.46, (vw * 0.82) / (2 * W)) : Math.min(0.92, (vw * 0.23) / W);
+      const sd = pt ? 0 : vw / 2 - W * sS - 0.62;
 
       XS = [0, sd, -sd, sd, -sd, -sd];
       SS = [sH, sS, sS, sS, sS, sS * 0.86];
@@ -654,8 +636,6 @@ export function ReportBook3D() {
       leaves.forEach((L, i) => setLeaf(L, i, cur.f));
       const o = sm(clamp(cur.f, 0, 1));
       inner.position.x = (-W / 2) * (1 - o);
-      lb.scale.x = Math.max(0.001, o);
-      lb.visible = o > 0.02;
 
       const rT = cur.f > 2.0 ? 1 : 0;
       rv += (rT - rv) * (rm ? 1 : 1 - Math.exp(-dt * 1.6));
