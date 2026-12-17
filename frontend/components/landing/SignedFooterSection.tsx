@@ -72,6 +72,20 @@ export function SignedFooterSection({
               cursorLabel="PDF"
             />
           </div>
+
+          <div className="mt-6 max-w-[440px] border border-[#141413]/15 bg-[#faf8f3] px-4 py-3 font-code text-[11.5px] leading-[1.6] text-[#45423d]">
+            <span className="font-semibold text-[#b81d24]">LOCAL SETUP:</span>{' '}
+            Since the backend is not hosted, we recommend you{' '}
+            <a
+              href="https://github.com/salman2610/redscribe"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#141413] underline decoration-[#b81d24] underline-offset-2 transition-colors hover:text-[#b81d24]"
+            >
+              clone the GitHub repository ↗
+            </a>{' '}
+            and run it locally.
+          </div>
         </motion.div>
       </div>
 

@@ -235,6 +235,24 @@ export function HeroSection({
                 cursorLabel="START"
               />
             </motion.div>
+
+            <motion.p
+              variants={scrapbookItem(0.55, -1)}
+              initial="hidden"
+              animate={ready ? 'visible' : 'hidden'}
+              className="mt-4 max-w-[360px] border-l-2 border-[#b81d24] pl-3 font-code text-[11px] leading-[1.6] text-[#57534b]"
+            >
+              Backend is not hosted publicly —{' '}
+              <a
+                href="https://github.com/salman2610/redscribe"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#141413] underline decoration-[#b81d24] underline-offset-2 transition-colors hover:text-[#b81d24]"
+              >
+                clone the GitHub repo ↗
+              </a>{' '}
+              and run locally for full AI &amp; report generation.
+            </motion.p>
           </div>
         </div>
 
