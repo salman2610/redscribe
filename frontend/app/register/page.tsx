@@ -1,8 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { ArrowUpRight } from 'lucide-react';
 import { auth } from '../lib/api';
+import { AuthShell } from '../../components/auth/AuthShell';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -15,8 +18,14 @@ export default function RegisterPage() {
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password !== confirm) { setError('Passwords do not match'); return; }
-    if (password.length < 6) { setError('Password must be at least 6 characters'); return; }
+    if (password !== confirm) {
+      setError('Passwords do not match');
+      return;
+    }
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters');
+      return;
+    }
     setLoading(true);
     setError('');
     try {
@@ -24,109 +33,123 @@ export default function RegisterPage() {
       localStorage.setItem('token', res.data.access_token);
       localStorage.setItem('user', JSON.stringify(res.data.user));
       router.push('/dashboard');
-    } catch (err: any) {
-      setError(err.response?.data?.detail || 'Registration failed');
+    } catch (err: unknown) {
+      const detail =
+        (err as { response?: { data?: { detail?: string } } })?.response?.data
+          ?.detail || 'Registration failed';
+      setError(detail);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #080808; font-family: 'Syne', sans-serif; }
-        .page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: #080808; }
-        .left { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 48px; overflow: hidden; background: #0d0d0d; border-right: 1px solid #1a1a1a; }
-        .left::before { content: ''; position: absolute; top: -200px; left: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(204,0,0,0.12) 0%, transparent 70%); pointer-events: none; }
-        .logo { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
-        .logo span { color: #CC0000; }
-        .tagline { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #444; margin-top: 6px; letter-spacing: 2px; text-transform: uppercase; }
-        .hero-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #CC0000; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 24px; }
-        .hero-title { font-size: 52px; font-weight: 800; line-height: 1.05; letter-spacing: -2px; color: #fff; margin-bottom: 20px; }
-        .hero-title em { font-style: normal; color: #CC0000; }
-        .hero-desc { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #555; line-height: 1.8; max-width: 380px; }
-        .features { display: flex; flex-direction: column; gap: 12px; }
-        .feature { display: flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #444; }
-        .feature-dot { width: 6px; height: 6px; border-radius: 50%; background: #CC0000; flex-shrink: 0; }
-        .right { display: flex; align-items: center; justify-content: center; padding: 48px; background: #080808; }
-        .form-box { width: 100%; max-width: 380px; }
-        .form-title { font-size: 32px; font-weight: 700; color: #fff; letter-spacing: -1px; margin-bottom: 6px; }
-        .form-sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #444; margin-bottom: 40px; }
-        .error-box { background: rgba(204,0,0,0.08); border: 1px solid rgba(204,0,0,0.3); color: #ff4444; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; }
-        .field { margin-bottom: 20px; }
-        .field label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #555; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
-        .field input { width: 100%; background: #111; border: 1px solid #1e1e1e; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 14px; padding: 14px 16px; border-radius: 8px; outline: none; transition: border-color 0.2s; }
-        .field input:focus { border-color: #CC0000; }
-        .field input::placeholder { color: #333; }
-        .submit-btn { width: 100%; background: #CC0000; color: #fff; border: none; font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; padding: 15px; border-radius: 8px; cursor: pointer; margin-top: 8px; transition: background 0.2s; }
-        .submit-btn:hover { background: #aa0000; }
-        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .login-link { text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #444; margin-top: 24px; }
-        .login-link a { color: #CC0000; text-decoration: none; }
-        .login-link a:hover { text-decoration: underline; }
-        @media (max-width: 768px) { .page { grid-template-columns: 1fr; } .left { display: none; } }
-      `}</style>
+    <AuthShell
+      eyebrow="02 / NEW WORKSPACE"
+      title="Create account"
+      subtitle="Start turning raw scans into client-ready reports."
+    >
+      {error && (
+        <div className="mb-5 rounded-[2px] border border-[#b81d24]/40 bg-[#b81d24]/10 px-4 py-3 font-code text-[12px] text-[#981219]">
+          ⚠ {error}
+        </div>
+      )}
 
-      <div className="page">
-        <div className="left">
-          <div>
-            <div className="logo">Red<span>Scribe</span></div>
-            <div className="tagline">AI Pentest Reporting</div>
-          </div>
-          <div>
-            <div className="hero-label">// built for operators</div>
-            <h1 className="hero-title">
-              Raw scans.<br />
-              <em>Client-ready</em><br />
-              reports.
-            </h1>
-            <p className="hero-desc">
-              Upload your Nmap, Burp, and Nessus outputs.
-              AI parses, enriches, and structures every finding.
-              Export professional reports in minutes.
-            </p>
-          </div>
-          <div className="features">
-            {['Nmap & Burp XML parsing', 'AI enrichment via Ollama / Gemini / Claude', 'CVSS scoring & OWASP mapping', 'Executive summary generation', 'PDF & DOCX export'].map(f => (
-              <div key={f} className="feature"><div className="feature-dot" />{f}</div>
-            ))}
-          </div>
+      <form onSubmit={handleRegister} className="space-y-4">
+        <div>
+          <label className="mb-1.5 block font-code text-[10.5px] font-medium tracking-[0.14em] text-[#57534b] uppercase">
+            Full Name
+          </label>
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Salman Faris"
+            required
+            className="rs-paper-input w-full rounded-[2px] border border-[#141413]/20 bg-white px-4 py-2.5 font-code text-[13.5px] text-[#141413] placeholder:text-[#9c968b] focus:border-[#b81d24] focus:outline-none"
+          />
         </div>
 
-        <div className="right">
-          <div className="form-box">
-            <h2 className="form-title">Create account</h2>
-            <p className="form-sub">// join redscribe today</p>
-            {error && <div className="error-box">⚠ {error}</div>}
-            <form onSubmit={handleRegister}>
-              <div className="field">
-                <label>Full Name</label>
-                <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Salman Faris" required />
-              </div>
-              <div className="field">
-                <label>Email</label>
-                <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="operator@company.com" required />
-              </div>
-              <div className="field">
-                <label>Password</label>
-                <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••••" required />
-              </div>
-              <div className="field">
-                <label>Confirm Password</label>
-                <input type="password" value={confirm} onChange={e => setConfirm(e.target.value)} placeholder="••••••••••" required />
-              </div>
-              <button type="submit" className="submit-btn" disabled={loading}>
-                {loading ? 'Creating account...' : 'Create account →'}
-              </button>
-            </form>
-            <div className="login-link">
-              Already have an account? <a href="/login">Sign in</a>
-            </div>
-          </div>
+        <div>
+          <label className="mb-1.5 block font-code text-[10.5px] font-medium tracking-[0.14em] text-[#57534b] uppercase">
+            Email
+          </label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="operator@company.com"
+            autoComplete="email"
+            required
+            className="rs-paper-input w-full rounded-[2px] border border-[#141413]/20 bg-white px-4 py-2.5 font-code text-[13.5px] text-[#141413] placeholder:text-[#9c968b] focus:border-[#b81d24] focus:outline-none"
+          />
         </div>
+
+        <div>
+          <label className="mb-1.5 block font-code text-[10.5px] font-medium tracking-[0.14em] text-[#57534b] uppercase">
+            Password
+          </label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••••"
+            autoComplete="new-password"
+            required
+            className="rs-paper-input w-full rounded-[2px] border border-[#141413]/20 bg-white px-4 py-2.5 font-code text-[13.5px] text-[#141413] placeholder:text-[#9c968b] focus:border-[#b81d24] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1.5 block font-code text-[10.5px] font-medium tracking-[0.14em] text-[#57534b] uppercase">
+            Confirm Password
+          </label>
+          <input
+            type="password"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            placeholder="••••••••••"
+            autoComplete="new-password"
+            required
+            className="rs-paper-input w-full rounded-[2px] border border-[#141413]/20 bg-white px-4 py-2.5 font-code text-[13.5px] text-[#141413] placeholder:text-[#9c968b] focus:border-[#b81d24] focus:outline-none"
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="group relative mt-2 flex w-full items-center justify-center gap-2 overflow-hidden rounded-[2px] border border-[#141413]/15 bg-[#b81d24] px-6 py-3.5 font-sans text-[13.5px] font-semibold text-white shadow-[4px_4px_0px_rgba(20,20,19,0.18)] transition-all hover:shadow-[6px_6px_0px_rgba(20,20,19,0.22)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 translate-y-full bg-[#141413] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
+          />
+          <span className="relative z-10 flex items-center gap-2">
+            <span>{loading ? 'Creating account...' : 'Create account'}</span>
+            {!loading && (
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            )}
+          </span>
+        </button>
+      </form>
+
+      <div className="my-6 flex items-center gap-4">
+        <div className="h-px flex-1 bg-[#141413]/12" />
+        <span className="font-code text-[10px] tracking-[0.16em] text-[#7a756b]">
+          OR
+        </span>
+        <div className="h-px flex-1 bg-[#141413]/12" />
       </div>
-    </>
+
+      <div className="text-center font-code text-[12px] text-[#57534b]">
+        Already have an account?{' '}
+        <Link
+          href="/login"
+          className="font-semibold text-[#b81d24] underline underline-offset-4 hover:text-[#981219]"
+        >
+          Sign in
+        </Link>
+      </div>
+    </AuthShell>
   );
 }
