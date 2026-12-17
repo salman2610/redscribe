@@ -20,7 +20,7 @@ export function RedactionSection() {
       </div>
 
       {/* Left-aligned content; Right side open for the traveling 3D book */}
-      <div className="grid w-full flex-1 grid-cols-1 items-center px-6 pb-14 pt-[36vh] md:px-12 lg:grid-cols-12 lg:px-16 lg:py-14">
+      <div className="grid w-full flex-1 grid-cols-1 items-center bg-gradient-to-b from-transparent via-[#f2ede4]/95 to-[#f2ede4] px-6 pb-14 pt-[40vh] md:px-12 lg:grid-cols-12 lg:bg-none lg:px-16 lg:py-14">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}

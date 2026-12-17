@@ -95,10 +95,10 @@ export function HeroSection({
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-[#dfdad0] via-[#eae4da]/85 to-transparent"
       />
 
-      {/* Diagonal Crimson Architectural Ribbon behind the 3D Report (desktop full, mobile top stage only) */}
+      {/* Diagonal Crimson Architectural Ribbon behind the 3D Report */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[52%] top-0 z-0 h-[44vh] w-[120px] -translate-x-1/2 skew-x-[-18deg] bg-gradient-to-b from-[#981219] via-[#b81d24] to-[#7a0e13] lg:h-[84%] lg:w-[205px]"
+        className="pointer-events-none absolute left-[52%] top-0 z-0 h-[38vh] w-[115px] -translate-x-1/2 skew-x-[-18deg] bg-gradient-to-b from-[#981219] via-[#b81d24] to-[#7a0e13] lg:h-[84%] lg:w-[205px]"
       />
 
       {/* Creative Bright Crimson Aura + Bold Thick Mechanical Gear behind the Center 3D PDF */}
@@ -172,16 +172,16 @@ export function HeroSection({
       </div>
 
       {/* Main 3-Column Full-Bleed Architectural Hero */}
-      <div className="relative z-10 mx-auto my-auto grid w-full grid-cols-1 items-center gap-6 bg-gradient-to-b from-transparent via-[#f2ede4]/90 to-[#f2ede4] px-6 pb-8 pt-[42vh] md:px-12 lg:grid-cols-12 lg:gap-6 lg:bg-none lg:px-16 lg:py-8">
+      <div className="relative z-10 mx-auto my-auto grid w-full grid-cols-1 items-center gap-6 bg-gradient-to-b from-transparent via-[#f2ede4]/95 to-[#f2ede4] px-6 pb-8 pt-[40vh] md:px-12 lg:grid-cols-12 lg:gap-6 lg:bg-none lg:px-16 lg:py-8">
         {/* Left Column */}
         <div className="lg:col-span-4">
           <motion.div
             variants={scrapbookItem(0.02, -2)}
             initial="hidden"
             animate={ready ? 'visible' : 'hidden'}
-            className="mb-5 flex items-center gap-4"
+            className="mb-4 flex items-center gap-4 lg:mb-5"
           >
-            <span className="font-code text-[11px] font-medium tracking-[0.16em] text-[#4d4a44] uppercase">
+            <span className="font-code text-[10.5px] font-medium tracking-[0.16em] text-[#4d4a44] uppercase lg:text-[11px]">
               <ScrambleText text="PENTEST REPORTING PLATFORM" trigger={ready} />
             </span>
             <motion.span
@@ -193,7 +193,7 @@ export function HeroSection({
             />
           </motion.div>
 
-          <h1 className="font-sans text-[clamp(4.1rem,7.2vw,7.4rem)] font-bold leading-[0.9] tracking-[-0.035em] text-[#121211]">
+          <h1 className="font-sans text-[clamp(2.75rem,10.5vw,3.8rem)] font-bold leading-[0.92] tracking-[-0.035em] text-[#121211] lg:text-[clamp(4.1rem,7.2vw,7.4rem)]">
             <motion.span
               className="inline-block origin-bottom-left"
               variants={scrapbookItem(0.1, -3)}
@@ -244,7 +244,7 @@ export function HeroSection({
         {/* Right Column */}
         <div className="flex flex-col items-start lg:col-span-4 lg:pl-8">
           <div
-            className="text-[clamp(3.2rem,5.4vw,5.6rem)] font-bold italic leading-[0.94] tracking-[-0.02em]"
+            className="text-[clamp(2.4rem,8.5vw,3.4rem)] font-bold italic leading-[0.94] tracking-[-0.02em] lg:text-[clamp(3.2rem,5.4vw,5.6rem)]"
             style={{ fontFamily: '"Playfair Display", Georgia, serif' }}
           >
             <motion.span

@@ -34,7 +34,7 @@ export function SignedFooterSection({
       </div>
 
       {/* Right-aligned CTA animatedly pushed right by the 3D PDF staying on the left */}
-      <div className="grid w-full flex-1 grid-cols-1 items-start px-6 pb-16 pt-[38vh] md:px-12 lg:grid-cols-12 lg:px-16 lg:pt-16">
+      <div className="grid w-full flex-1 grid-cols-1 items-start bg-gradient-to-b from-transparent via-[#f2ede4]/95 to-[#f2ede4] px-6 pb-16 pt-[40vh] md:px-12 lg:grid-cols-12 lg:bg-none lg:px-16 lg:pt-16">
         <motion.div
           initial={{ opacity: 0, x: -90 }}
           whileInView={{ opacity: 1, x: 0 }}

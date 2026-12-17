@@ -33,12 +33,14 @@ export function ReportBook3D() {
     const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
     cam.position.z = 8.6;
 
-    // Three.js physically-based lighting uses PI-scaled intensities:
-    // ~2.65 ambient + 0.65 directional makes #FFFFFF paper render crisp bright white with subtle curl shading
-    scene.add(new THREE.AmbientLight(0xffffff, 2.65));
-    const dl = new THREE.DirectionalLight(0xffffff, 0.65);
-    dl.position.set(-2, 4, 7);
+    // Warm studio lighting for realistic matte 120gsm uncoated paper
+    scene.add(new THREE.AmbientLight(0xfffdf9, 2.15));
+    const dl = new THREE.DirectionalLight(0xffffff, 0.72);
+    dl.position.set(-2.5, 4.5, 6.5);
     scene.add(dl);
+    const rim = new THREE.DirectionalLight(0xfff5eb, 0.25);
+    rim.position.set(3.5, -2, 3);
+    scene.add(rim);
 
     const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
     const sm = (v: number) => v * v * (3 - 2 * v);
@@ -376,7 +378,12 @@ export function ReportBook3D() {
     redact(rx, 0);
     const rt = tex(rc);
     const lm = (t: THREE.Texture, s: THREE.Side) =>
-      new THREE.MeshLambertMaterial({ map: t, side: s });
+      new THREE.MeshStandardMaterial({
+        map: t,
+        side: s,
+        roughness: 0.92,
+        metalness: 0.0,
+      });
 
     const root = new THREE.Group();
     const inner = new THREE.Group();
@@ -403,10 +410,14 @@ export function ReportBook3D() {
       [signed, null],
     ];
 
+    const SEGS_X = 32;
+    const SEGS_Y = 8;
+
     const leaves = defs.map((d, i) => {
       const g = new THREE.Group();
-      const geo = new THREE.PlaneGeometry(W, H, 20, 1);
+      const geo = new THREE.PlaneGeometry(W, H, SEGS_X, SEGS_Y);
       geo.translate(W / 2, 0, 0);
+      const basePos = new Float32Array(geo.attributes.position.array);
       const frontMat = lm(
         i === 0 ? ct : i === 2 ? rt : pg(d[0]!),
         THREE.FrontSide
@@ -417,24 +428,35 @@ export function ReportBook3D() {
           geo,
           d[1]
             ? lm(pg(d[1], 1), THREE.BackSide)
-            : new THREE.MeshLambertMaterial({ color: 0xf0ece4, side: THREE.BackSide })
+            : new THREE.MeshStandardMaterial({
+                color: 0xf4f0e8,
+                roughness: 0.94,
+                metalness: 0.0,
+                side: THREE.BackSide,
+              })
         )
       );
-      g.position.z = (N - i) * 0.014;
+      g.position.z = (N - i) * 0.008;
       inner.add(g);
-      return { g, geo, t: -1 };
+      return { g, geo, basePos, t: -1 };
     });
 
-    const bm = new THREE.MeshBasicMaterial({ color: 0xe5dfd3 });
+    // Thin matte paper stack backing (replaces thick cardboard boxes)
+    const paperEdgeMat = new THREE.MeshStandardMaterial({
+      color: 0xebe6dc,
+      roughness: 0.95,
+      metalness: 0.0,
+      side: THREE.DoubleSide,
+    });
     const rb = new THREE.Mesh(
-      new THREE.BoxGeometry(W + 0.02, H + 0.02, 0.02).translate(W / 2, 0, 0),
-      bm
+      new THREE.PlaneGeometry(W, H).translate(W / 2, 0, 0),
+      paperEdgeMat
     );
     const lb = new THREE.Mesh(
-      new THREE.BoxGeometry(W + 0.02, H + 0.02, 0.02).translate(-W / 2, 0, 0),
-      bm
+      new THREE.PlaneGeometry(W, H).translate(-W / 2, 0, 0),
+      paperEdgeMat
     );
-    rb.position.z = lb.position.z = -0.04;
+    rb.position.z = lb.position.z = -0.012;
     inner.add(rb, lb);
 
     const sc = document.createElement('canvas');
@@ -492,21 +514,33 @@ export function ReportBook3D() {
       if (Math.abs(t - L.t) < 1e-4) return;
       L.t = t;
       const P = L.geo.attributes.position;
-      const c = 0.7 * Math.sin(t * Math.PI);
-      const dx = W / 20;
-      let a = 0;
-      let px = 0;
-      let pz = 0;
+      const basePos = L.basePos;
+      // Dynamic turn curl + subtle natural paper arch even at rest
+      const turnCurl = 0.85 * Math.sin(t * Math.PI);
+      const restArch = 0.065;
+      const dx = W / SEGS_X;
+
       L.g.rotation.y = -Math.PI * t;
-      L.g.position.z = (N - i) * 0.014 * (1 - t) + (i + 1) * 0.014 * t;
-      for (let k = 0; k <= 20; k++) {
-        if (k) {
-          a = (c * k) / 20;
-          px += Math.cos(a) * dx;
-          pz -= Math.sin(a) * dx;
-        }
-        for (let r = 0; r < 2; r++) {
-          P.setXYZ(r * 21 + k, px, P.getY(r * 21 + k), pz);
+      L.g.position.z = (N - i) * 0.008 * (1 - t) + (i + 1) * 0.008 * t;
+
+      for (let r = 0; r <= SEGS_Y; r++) {
+        const vNorm = r / SEGS_Y; // 0 (top) to 1 (bottom)
+        const cornerLift = (1 - vNorm) * 0.14 * Math.sin(t * Math.PI);
+        let px = 0;
+        let pz = 0;
+
+        for (let k = 0; k <= SEGS_X; k++) {
+          const uNorm = k / SEGS_X;
+          if (k > 0) {
+            const a = (turnCurl + cornerLift) * uNorm;
+            px += Math.cos(a) * dx;
+            pz -= Math.sin(a) * dx;
+          }
+          // Gentle spine gutter bow so resting pages feel like real paper
+          const spineBow = Math.sin(uNorm * Math.PI) * restArch * (1 - Math.abs(t - 0.5) * 0.5);
+          const idx = r * (SEGS_X + 1) + k;
+          const origY = basePos[idx * 3 + 1];
+          P.setXYZ(idx, px, origY, pz + spineBow);
         }
       }
       P.needsUpdate = true;
@@ -557,14 +591,14 @@ export function ReportBook3D() {
       const vw = vh * cam.aspect;
       const pt = cam.aspect < 0.95;
 
-      // Bigger Hero book on desktop; compact top-stage book on mobile portrait
-      const sH = pt ? Math.min(0.7, (vw * 0.54) / W) : Math.min(1.28, (vh * 0.66) / H);
-      const sS = pt ? (vw * 0.84) / (2 * W) : Math.min(0.95, (vw * 0.24) / W);
+      // Bigger Hero book on desktop; clean upper-stage book on mobile portrait (never clipped behind navbar)
+      const sH = pt ? Math.min(0.64, (vw * 0.5) / W) : Math.min(1.28, (vh * 0.66) / H);
+      const sS = pt ? Math.min(0.46, (vw * 0.82) / (2 * W)) : Math.min(0.95, (vw * 0.24) / W);
       const sd = pt ? 0 : vw / 2 - W * sS - 0.35;
 
       XS = [0, sd, -sd, sd, -sd, -sd];
       SS = [sH, sS, sS, sS, sS, sS * 0.86];
-      YS = pt ? [1.38, 1.38, 1.38, 1.38, 1.38, 1.38] : [0.05, 0, 0, 0, 0, 0.68];
+      YS = pt ? [1.05, 1.12, 1.12, 1.12, 1.12, 1.12] : [0.05, 0, 0, 0, 0, 0.68];
     };
 
     const target = () => {

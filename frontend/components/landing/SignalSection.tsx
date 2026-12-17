@@ -46,7 +46,7 @@ export function SignalSection() {
       </div>
 
       {/* Left-aligned content; Right side open for the traveling 3D book */}
-      <div className="grid w-full flex-1 grid-cols-1 items-center bg-gradient-to-b from-transparent via-[#f2ede4]/92 to-[#f2ede4] px-6 pb-14 pt-[42vh] md:px-12 lg:grid-cols-12 lg:bg-none lg:px-16 lg:py-14">
+      <div className="grid w-full flex-1 grid-cols-1 items-center bg-gradient-to-b from-transparent via-[#f2ede4]/95 to-[#f2ede4] px-6 pb-14 pt-[40vh] md:px-12 lg:grid-cols-12 lg:bg-none lg:px-16 lg:py-14">
         <div className="lg:col-span-5">
           <h2 className="signal-left-reveal font-editorial text-[clamp(3.3rem,6vw,5.8rem)] leading-[0.92] tracking-[-0.025em] text-[#141413]">
             Somewhere in the noise, a <em className="italic text-[#b81d24]">finding.</em>
