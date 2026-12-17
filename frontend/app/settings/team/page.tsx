@@ -4,9 +4,9 @@ import { useRouter } from 'next/navigation';
 import { api } from '../../lib/api';
 
 const ROLE_COLORS: Record<string, string> = {
-  admin: '#ff1744',
-  tester: '#a855f7',
-  client_viewer: '#3b82f6',
+  admin: '#b81d24',
+  tester: '#6d28d9',
+  client_viewer: '#1d4ed8',
 };
 
 const ROLE_LABELS: Record<string, string> = {
@@ -159,7 +159,7 @@ export default function TeamSettings() {
   const isAdmin = activeOrg?.role === 'admin';
 
   if (loading) return (
-    <div style={{ background: '#050505', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.4)', fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '2px' }}>
+    <div style={{ background: '#f2ede4', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#57534b', fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '2px' }}>
       LOADING...
     </div>
   );
@@ -168,71 +168,71 @@ export default function TeamSettings() {
     <>
       <style>{`
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: #050505; color: #fff; font-family: 'Inter', sans-serif; }
-        .page { min-height: 100vh; background: #050505; }
-        .topbar { background: rgba(5,5,5,0.95); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(20px); }
+        body { background: #f2ede4; color: #141413; font-family: 'Inter', sans-serif; }
+        .page { min-height: 100vh; background: #f2ede4; color: #141413; }
+        .topbar { background: rgba(247,244,238,0.88); border-bottom: 1px solid rgba(20,20,19,0.12); padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(18px); }
         .topbar-logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-        .topbar-logo img { height: 36px; }
-        .topbar-back { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.3); cursor: pointer; letter-spacing: 1px; background: none; border: none; transition: color 0.2s; }
-        .topbar-back:hover { color: rgba(255,255,255,0.7); }
-        .layout { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 65px); }
-        .sidebar { border-right: 1px solid rgba(255,255,255,0.05); padding: 28px 20px; background: rgba(255,255,255,0.01); }
-        .sidebar-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.2); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; padding-left: 10px; }
-        .org-item { padding: 10px 12px; border-radius: 8px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
-        .org-item:hover { background: rgba(255,255,255,0.04); }
-        .org-item.active { background: rgba(255,23,68,0.08); border: 1px solid rgba(255,23,68,0.15); }
-        .org-avatar { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #ff1744, #990000); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #fff; flex-shrink: 0; }
-        .org-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); }
-        .org-role { font-size: 9px; font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; color: rgba(255,255,255,0.3); margin-top: 1px; }
-        .new-org-btn { width: 100%; margin-top: 16px; padding: 10px 12px; border: 1px dashed rgba(255,255,255,0.1); border-radius: 8px; background: none; color: rgba(255,255,255,0.3); font-size: 12px; cursor: pointer; transition: all 0.2s; text-align: left; }
-        .new-org-btn:hover { border-color: rgba(255,23,68,0.3); color: rgba(255,23,68,0.7); }
-        .new-org-form { margin-top: 12px; padding: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; }
-        .field-input { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 8px; }
-        .field-input:focus { outline: none; border-color: rgba(255,23,68,0.5); }
-        .main { padding: 40px 48px; }
-        .page-title { font-size: 28px; font-weight: 900; letter-spacing: -1px; margin-bottom: 4px; }
-        .page-sub { font-size: 14px; color: rgba(255,255,255,0.35); margin-bottom: 40px; }
+        .topbar-logo img { height: 34px; width: auto; }
+        .topbar-back { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3a3731; background: #faf8f3; border: 1px solid rgba(20,20,19,0.2); padding: 8px 14px; border-radius: 2px; cursor: pointer; letter-spacing: 0.5px; transition: all 0.2s; }
+        .topbar-back:hover { border-color: #b81d24; color: #b81d24; }
+        .layout { display: grid; grid-template-columns: 270px 1fr; min-height: calc(100vh - 63px); }
+        .sidebar { border-right: 1px solid rgba(20,20,19,0.12); padding: 28px 20px; background: #ece7dc; }
+        .sidebar-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: #6d6961; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 12px; padding-left: 10px; }
+        .org-item { padding: 10px 12px; border-radius: 2px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 10px; margin-bottom: 6px; border: 1px solid transparent; }
+        .org-item:hover { background: #faf8f3; border-color: rgba(20,20,19,0.12); }
+        .org-item.active { background: #faf8f3; border: 1px solid #b81d24; box-shadow: 3px 3px 0px rgba(184,29,36,0.15); }
+        .org-avatar { width: 32px; height: 32px; border-radius: 2px; background: #b81d24; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #fff; flex-shrink: 0; }
+        .org-name { font-size: 13.5px; font-weight: 600; color: #141413; }
+        .org-role { font-size: 10px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.5px; color: #6d6961; margin-top: 1px; }
+        .new-org-btn { width: 100%; margin-top: 16px; padding: 10px 12px; border: 1px dashed rgba(20,20,19,0.25); border-radius: 2px; background: #faf8f3; color: #3a3731; font-family: 'JetBrains Mono', monospace; font-size: 11px; cursor: pointer; transition: all 0.2s; text-align: left; }
+        .new-org-btn:hover { border-color: #b81d24; color: #b81d24; }
+        .new-org-form { margin-top: 12px; padding: 12px; background: #faf8f3; border: 1px solid rgba(20,20,19,0.15); border-radius: 2px; }
+        .field-input { width: 100%; background: #ffffff; border: 1px solid rgba(20,20,19,0.2); color: #141413; padding: 8px 12px; border-radius: 2px; font-size: 13px; margin-bottom: 8px; }
+        .field-input:focus { outline: none; border-color: #b81d24; }
+        .main { padding: 40px 48px; max-width: 900px; }
+        .page-title { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 38px; font-weight: 700; letter-spacing: -0.5px; color: #141413; margin-bottom: 6px; }
+        .page-sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57534b; margin-bottom: 36px; }
         .section { margin-bottom: 40px; }
-        .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-        .section-title { font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.8); }
-        .section-count { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.25); letter-spacing: 1px; }
-        .member-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
-        .member-row:last-child { border-bottom: none; }
-        .member-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.6); flex-shrink: 0; border: 1px solid rgba(255,255,255,0.08); }
+        .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid rgba(20,20,19,0.12); }
+        .section-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #b81d24; }
+        .section-count { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #6d6961; letter-spacing: 1px; }
+        .member-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: #faf8f3; border: 1px solid rgba(20,20,19,0.14); border-radius: 2px; margin-bottom: 8px; box-shadow: 3px 3px 0px rgba(20,20,19,0.06); }
+        .member-avatar { width: 36px; height: 36px; border-radius: 2px; background: #ece7dc; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #141413; flex-shrink: 0; border: 1px solid rgba(20,20,19,0.15); }
         .member-info { flex: 1; }
-        .member-name { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 2px; }
-        .member-email { font-size: 12px; color: rgba(255,255,255,0.3); font-family: 'JetBrains Mono', monospace; }
-        .role-badge { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 3px 9px; border-radius: 4px; letter-spacing: 1.5px; text-transform: uppercase; }
-        .role-select { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.5px; }
-        .role-select:focus { outline: none; border-color: rgba(255,23,68,0.4); }
-        .remove-btn { background: none; border: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.25); padding: 6px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.2s; }
-        .remove-btn:hover { border-color: rgba(255,23,68,0.4); color: rgba(255,23,68,0.7); }
-        .invite-builder { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 24px; }
+        .member-name { font-size: 14px; font-weight: 600; color: #141413; margin-bottom: 2px; }
+        .member-email { font-size: 11.5px; color: #57534b; font-family: 'JetBrains Mono', monospace; }
+        .role-badge { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; padding: 4px 10px; border-radius: 2px; letter-spacing: 1.5px; text-transform: uppercase; }
+        .role-select { background: #ffffff; border: 1px solid rgba(20,20,19,0.2); color: #141413; padding: 6px 10px; border-radius: 2px; font-size: 11.5px; cursor: pointer; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.5px; }
+        .role-select:focus { outline: none; border-color: #b81d24; }
+        .remove-btn { background: #ffffff; border: 1px solid rgba(20,20,19,0.18); color: #57534b; padding: 6px 12px; border-radius: 2px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; cursor: pointer; transition: all 0.2s; }
+        .remove-btn:hover { border-color: #b81d24; color: #b81d24; }
+        .invite-builder { background: #faf8f3; border: 1px solid rgba(20,20,19,0.15); border-radius: 2px; padding: 24px; box-shadow: 4px 4px 0px rgba(20,20,19,0.07); }
         .invite-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
         .invite-field { display: flex; flex-direction: column; gap: 6px; }
-        .invite-label { font-size: 10px; color: rgba(255,255,255,0.35); font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; text-transform: uppercase; }
-        .invite-select { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 13px; cursor: pointer; min-width: 160px; }
-        .invite-select:focus { outline: none; border-color: rgba(255,23,68,0.4); }
-        .generate-btn { background: linear-gradient(135deg, #ff1744, #990000); color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.3s; white-space: nowrap; box-shadow: 0 4px 16px rgba(255,23,68,0.25); }
-        .generate-btn:hover { box-shadow: 0 6px 24px rgba(255,23,68,0.4); transform: translateY(-1px); }
-        .generate-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .invite-label { font-size: 10px; color: #6d6961; font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; text-transform: uppercase; }
+        .invite-select { background: #ffffff; border: 1px solid rgba(20,20,19,0.2); color: #141413; padding: 10px 14px; border-radius: 2px; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer; min-width: 160px; }
+        .invite-select:focus { outline: none; border-color: #b81d24; }
+        .generate-btn { background: #b81d24; color: #fff; border: none; padding: 10px 22px; border-radius: 2px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap; box-shadow: 3px 3px 0px rgba(20,20,19,0.18); }
+        .generate-btn:hover { background: #981219; }
+        .generate-btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .invite-list { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
-        .invite-item { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
-        .invite-token { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.4); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .invite-meta { font-size: 11px; color: rgba(255,255,255,0.25); white-space: nowrap; }
-        .invite-used { font-size: 10px; color: #4ade80; font-family: 'JetBrains Mono', monospace; }
-        .invite-expired { font-size: 10px; color: rgba(255,255,255,0.2); font-family: 'JetBrains Mono', monospace; }
-        .copy-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); padding: 6px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.2s; white-space: nowrap; font-family: 'JetBrains Mono', monospace; }
-        .copy-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
-        .copy-btn.copied { background: rgba(74,222,128,0.1); border-color: rgba(74,222,128,0.3); color: #4ade80; }
-        .revoke-btn { background: none; border: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.2); padding: 6px 10px; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.2s; }
-        .revoke-btn:hover { border-color: rgba(255,23,68,0.3); color: rgba(255,23,68,0.6); }
-        .no-access { padding: 40px; text-align: center; color: rgba(255,255,255,0.25); font-size: 13px; }
-        .btn-sm { padding: 8px 18px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; }
-        .btn-red { background: #ff1744; color: #fff; }
-        .btn-ghost-sm { background: none; border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); }
-        .empty-state { padding: 32px; text-align: center; color: rgba(255,255,255,0.2); font-size: 13px; }
-        .copied-toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.3); color: #4ade80; padding: 12px 24px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1px; z-index: 9999; }
+        .invite-item { background: #ffffff; border: 1px solid rgba(20,20,19,0.14); border-radius: 2px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+        .invite-token { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3a3731; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .invite-meta { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #6d6961; white-space: nowrap; }
+        .invite-used { font-size: 10px; color: #15803d; font-family: 'JetBrains Mono', monospace; }
+        .invite-expired { font-size: 10px; color: #b81d24; font-family: 'JetBrains Mono', monospace; }
+        .copy-btn { background: #faf8f3; border: 1px solid rgba(20,20,19,0.2); color: #141413; padding: 6px 12px; border-radius: 2px; font-size: 11px; cursor: pointer; transition: all 0.2s; white-space: nowrap; font-family: 'JetBrains Mono', monospace; }
+        .copy-btn:hover { border-color: #b81d24; color: #b81d24; }
+        .copy-btn.copied { background: #f0fdf4; border-color: #16a34a; color: #15803d; }
+        .revoke-btn { background: none; border: 1px solid rgba(20,20,19,0.15); color: #6d6961; padding: 6px 10px; border-radius: 2px; font-size: 11px; cursor: pointer; transition: all 0.2s; }
+        .revoke-btn:hover { border-color: #b81d24; color: #b81d24; }
+        .no-access { padding: 40px; text-align: center; color: #6d6961; font-size: 13px; }
+        .btn-sm { padding: 8px 18px; border-radius: 2px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; }
+        .btn-red { background: #b81d24; color: #fff; }
+        .btn-ghost-sm { background: #fff; border: 1px solid rgba(20,20,19,0.2); color: #57534b; }
+        .empty-state { padding: 32px; text-align: center; color: #6d6961; font-size: 13px; }
+        .copied-toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); background: #141413; color: #faf8f3; padding: 12px 24px; border-radius: 2px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1px; z-index: 9999; box-shadow: 4px 4px 0px #b81d24; }
+        @media (max-width: 768px) { .layout { grid-template-columns: 1fr; } .sidebar { border-right: none; border-bottom: 1px solid rgba(20,20,19,0.12); } .main { padding: 28px 20px; } }
       `}</style>
 
       {copiedToken && <div className="copied-toast">✓ INVITE LINK COPIED</div>}
@@ -240,7 +240,7 @@ export default function TeamSettings() {
       <div className="page">
         <div className="topbar">
           <div className="topbar-logo" onClick={() => router.push('/dashboard')}>
-            <img src="/logo.png" alt="RedScribe" />
+            <img src="/logo_light_trim.png" alt="RedScribe" />
           </div>
           <button className="topbar-back" onClick={() => router.push('/dashboard')}>← Back to Dashboard</button>
         </div>

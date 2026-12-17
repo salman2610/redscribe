@@ -214,10 +214,12 @@ export default function ProjectDetail() {
     });
   };
 
+  const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+
   const handleDownloadPDF = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch(`http://192.168.1.24:8000/reports/pdf/${projectId}`, {
+      const res = await fetch(`${apiBase}/reports/pdf/${projectId}`, {
         method: "POST",
         headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({})
@@ -234,7 +236,7 @@ export default function ProjectDetail() {
   };
 
   const handleDownloadDocx = async () => {
-    window.location.href = `http://192.168.1.24:8000/reports/docx/${projectId}`;
+    window.location.href = `${apiBase}/reports/docx/${projectId}`;
   };
 
   const loadShares = async () => {
@@ -288,83 +290,83 @@ export default function ProjectDetail() {
     }
   };
 
-  if (loading) return <div style={{ padding: '24px', color: '#fff' }}>Loading...</div>;
-  if (!project) return <div style={{ padding: '24px', color: '#fff' }}>Project not found</div>;
+  if (loading) return <div style={{ padding: '48px', color: '#57534b', fontFamily: 'JetBrains Mono, monospace', fontSize: '12px' }}>Loading engagement...</div>;
+  if (!project) return <div style={{ padding: '48px', color: '#b81d24', fontFamily: 'JetBrains Mono, monospace', fontSize: '12px' }}>Project not found</div>;
 
   return (
     <>
       <style>{`
-        body { background: #0d0d0d; color: #fff; font-family: 'JetBrains Mono', monospace; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
-        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 48px; gap: 24px; flex-wrap: wrap; }
-        .project-info h1 { font-size: 40px; font-weight: 800; margin: 0; color: #fff; }
-        .project-client { font-size: 13px; color: #666; margin-top: 8px; }
-        .project-scope { font-size: 11px; color: #2a2a2a; margin-top: 4px; }
-        .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; }
-        .action-btn { font-size: 11px; padding: 10px 16px; border-radius: 6px; cursor: pointer; transition: all 0.2s; border: 1px solid #1a1a1a; background: none; color: #444; }
-        .action-btn:hover { border-color: #333; color: #888; }
-        .btn-red { background: #CC0000; border: none; color: #fff; }
-        .btn-red:hover { background: #aa0000; }
+        body { background: #f2ede4; color: #141413; font-family: 'Inter', sans-serif; }
+        .container { max-width: 1240px; margin: 0 auto; padding: 36px 24px 72px; }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 36px; gap: 24px; flex-wrap: wrap; border-bottom: 1px solid rgba(20,20,19,0.14); padding-bottom: 28px; }
+        .project-info h1 { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(32px, 4vw, 48px); font-weight: 700; margin: 0; color: #141413; line-height: 1; }
+        .project-client { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57534b; margin-top: 10px; }
+        .project-scope { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6d6961; margin-top: 4px; }
+        .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .action-btn { font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 9px 14px; border-radius: 2px; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(20,20,19,0.2); background: #faf8f3; color: #141413; font-weight: 500; }
+        .action-btn:hover { border-color: #b81d24; color: #b81d24; }
+        .btn-red { background: #b81d24; border: 1px solid #b81d24; color: #fff; font-weight: 600; box-shadow: 3px 3px 0px rgba(20,20,19,0.16); }
+        .btn-red:hover { background: #981219; color: #fff; }
         .btn-upload { position: relative; overflow: hidden; }
-        .btn-upload input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
-        .btn-ai { background: rgba(123,47,190,0.1); color: #a855f7; border: 1px solid rgba(123,47,190,0.2); }
-        .btn-ai:hover { background: rgba(123,47,190,0.2); }
-        .btn-summary { background: rgba(34,197,94,0.1); color: #22c55e; border: 1px solid rgba(34,197,94,0.2); }
+        .btn-upload input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; left: 0; top: 0; }
+        .btn-ai { background: #faf8f3; color: #6d28d9; border: 1px solid rgba(109,40,217,0.3); }
+        .btn-ai:hover { background: #f5f3ff; border-color: #6d28d9; color: #6d28d9; }
+        .btn-summary { background: #faf8f3; color: #15803d; border: 1px solid rgba(21,128,61,0.3); }
+        .btn-summary:hover { background: #f0fdf4; border-color: #15803d; color: #15803d; }
         .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
-        .stat-card { background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 8px; padding: 20px; }
-        .stat-number { font-size: 28px; font-weight: 700; color: #fff; }
-        .stat-label { font-size: 10px; color: #666; text-transform: uppercase; margin-top: 8px; }
+        .stat-card { background: #faf8f3; border: 1px solid rgba(20,20,19,0.15); border-radius: 2px; padding: 20px; }
+        .stat-number { font-family: 'Playfair Display', Georgia, serif; font-size: 32px; font-weight: 700; color: #141413; line-height: 1; }
+        .stat-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6d6961; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 10px; }
         .findings-section { margin-top: 32px; }
-        .findings-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: #fff; }
-        .finding-card { background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 8px; padding: 16px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s; }
-        .finding-card:hover { border-color: #333; background: #111; }
-        .finding-severity { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 9px; font-weight: 600; margin-bottom: 8px; }
-        .finding-title { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
-        .finding-meta { font-size: 10px; color: #666; display: flex; gap: 16px; }
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 24px; }
-        .modal { background: #0d0d0d; border: 1px solid #1a1a1a; border-radius: 12px; padding: 36px; width: 100%; max-width: 680px; max-height: 85vh; overflow-y: auto; }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
-        .modal-title { font-size: 22px; font-weight: 700; color: #fff; }
-        .modal-close { background: none; border: none; color: #444; font-size: 20px; cursor: pointer; }
-        .form-field { margin-bottom: 20px; }
-        .form-label { display: block; font-size: 10px; color: #555; text-transform: uppercase; margin-bottom: 8px; font-weight: 500; }
-        .form-input { width: 100%; background: #111; border: 1px solid #1e1e1e; color: #fff; padding: 14px 16px; border-radius: 8px; font-family: monospace; font-size: 14px; }
-        .form-input:focus { outline: none; border-color: #CC0000; }
+        .findings-title { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; color: #b81d24; }
+        .finding-card { background: #faf8f3; border: 1px solid rgba(20,20,19,0.14); border-radius: 2px; padding: 16px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s; }
+        .finding-card:hover { border-color: #b81d24; background: #fff; }
+        .finding-severity { display: inline-block; padding: 3px 8px; border-radius: 2px; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .finding-title { font-size: 15px; font-weight: 600; color: #141413; margin-bottom: 4px; }
+        .finding-meta { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #57534b; display: flex; gap: 16px; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(20,20,19,0.45); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 24px; }
+        .modal { background: #faf8f3; border: 1px solid rgba(20,20,19,0.2); border-radius: 2px; padding: 32px; width: 100%; max-width: 680px; max-height: 85vh; overflow-y: auto; color: #141413; }
+        .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+        .modal-title { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 28px; font-weight: 700; color: #141413; }
+        .modal-close { background: none; border: none; color: #57534b; font-size: 20px; cursor: pointer; }
+        .form-field { margin-bottom: 18px; }
+        .form-label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #57534b; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; font-weight: 500; }
+        .form-input { width: 100%; background: #ffffff; border: 1px solid rgba(20,20,19,0.2); color: #141413; padding: 11px 14px; border-radius: 2px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+        .form-input:focus { outline: none; border-color: #b81d24; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        .submit-btn { width: 100%; background: #CC0000; color: #fff; border: none; padding: 15px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; }
-        .submit-btn:hover { background: #aa0000; }
+        .submit-btn { width: 100%; background: #b81d24; color: #fff; border: none; padding: 14px; border-radius: 2px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+        .submit-btn:hover { background: #981219; }
         .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .cancel-btn { background: none; border: 1px solid #1a1a1a; color: #666; padding: 12px; border-radius: 8px; cursor: pointer; margin-right: 12px; }
-        .template-btn { background: rgba(123,47,190,0.1); color: #a855f7; border: 1px solid rgba(123,47,190,0.2); padding: 8px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; margin-top: 16px; }
+        .cancel-btn { background: #fff; border: 1px solid rgba(20,20,19,0.2); color: #57534b; padding: 11px 16px; border-radius: 2px; cursor: pointer; margin-right: 12px; }
+        .template-btn { background: #ffffff; color: #6d28d9; border: 1px solid rgba(109,40,217,0.3); padding: 7px 12px; border-radius: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; cursor: pointer; margin-top: 12px; }
         .share-modal { max-width: 560px; }
-        .share-create-row { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid #1a1a1a; }
+        .share-create-row { display: flex; gap: 12px; align-items: flex-end; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid rgba(20,20,19,0.12); }
         .share-create-field { flex: 1; }
-        .share-create-btn { background: #22c55e; color: #071a0f; border: none; padding: 13px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-        .share-create-btn:hover { background: #16a34a; }
+        .share-create-btn { background: #b81d24; color: #fff; border: none; padding: 12px 18px; border-radius: 2px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .share-create-btn:hover { background: #981219; }
         .share-create-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .share-links-title { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
-        .share-link-row { display: flex; align-items: center; gap: 12px; background: #111; border: 1px solid #1e1e1e; border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; }
+        .share-links-title { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6d6961; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+        .share-link-row { display: flex; align-items: center; gap: 12px; background: #ffffff; border: 1px solid rgba(20,20,19,0.14); border-radius: 2px; padding: 12px 14px; margin-bottom: 10px; }
         .share-link-row.revoked { opacity: 0.45; }
         .share-link-info { flex: 1; min-width: 0; }
-        .share-link-token { font-size: 12px; color: #ccc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .share-link-meta { font-size: 10px; color: #666; margin-top: 4px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .share-link-token { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #141413; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .share-link-meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6d6961; margin-top: 4px; display: flex; gap: 10px; flex-wrap: wrap; }
         .share-link-actions { display: flex; gap: 6px; flex-shrink: 0; }
-        .share-icon-btn { background: none; border: 1px solid #1e1e1e; color: #888; padding: 7px 10px; border-radius: 6px; font-size: 11px; cursor: pointer; white-space: nowrap; }
-        .share-icon-btn:hover { border-color: #333; color: #ccc; }
-        .share-icon-btn.copied { color: #22c55e; border-color: rgba(34,197,94,0.4); }
-        .share-icon-btn.danger:hover { color: #ef4444; border-color: rgba(239,68,68,0.4); }
-        .share-revoked-tag { font-size: 9px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; }
-        .share-empty { font-size: 12px; color: #555; padding: 20px 0; text-align: center; }
+        .share-icon-btn { background: #faf8f3; border: 1px solid rgba(20,20,19,0.18); color: #141413; padding: 6px 10px; border-radius: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; cursor: pointer; white-space: nowrap; }
+        .share-icon-btn:hover { border-color: #b81d24; color: #b81d24; }
+        .share-icon-btn.copied { color: #15803d; border-color: #16a34a; background: #f0fdf4; }
+        .share-icon-btn.danger:hover { color: #b81d24; border-color: #b81d24; }
+        .share-revoked-tag { font-size: 9px; color: #b81d24; text-transform: uppercase; letter-spacing: 1px; }
+        .share-empty { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6d6961; padding: 20px 0; text-align: center; }
       `}</style>
 
-      <div style={{borderBottom: '1px solid #1a1a1a', padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', fontSize: '16px', fontWeight: 'bold', color: '#fff'}} onClick={() => router.push('/dashboard')}>
-          <img src="/logo.png" style={{height: '60px', width: 'auto'}} />
-          <span style={{fontSize: '10px', color: '#666', marginLeft: '4px'}}>AI PENTEST REPORTING</span>
+      <div style={{borderBottom: '1px solid rgba(20,20,19,0.12)', padding: '14px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(247,244,238,0.88)', backdropFilter: 'blur(18px)', position: 'sticky', top: 0, zIndex: 40}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer'}} onClick={() => router.push('/dashboard')}>
+          <img src="/logo_light_trim.png" alt="RedScribe" style={{height: '34px', width: 'auto'}} />
+          <span style={{fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: '#57534b', borderLeft: '1px solid rgba(20,20,19,0.15)', paddingLeft: '14px'}}>← Dashboard</span>
         </div>
-        <div style={{display: 'flex', alignItems: 'center', gap: '24px'}}>
-          <span style={{fontSize: '12px', color: '#888'}}>salman@ghostwrite.com</span>
-          <button onClick={() => {localStorage.clear(); router.push('/login');}} style={{background: 'none', border: 'none', color: '#888', cursor: 'pointer', fontSize: '12px'}}>Sign out</button>
+        <div style={{display: 'flex', alignItems: 'center', gap: '16px'}}>
+          <button onClick={() => {localStorage.clear(); router.push('/login');}} style={{background: '#faf8f3', border: '1px solid rgba(20,20,19,0.2)', color: '#141413', cursor: 'pointer', fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', padding: '7px 14px', borderRadius: '2px'}}>Sign out</button>
         </div>
       </div>
 
@@ -431,9 +433,9 @@ export default function ProjectDetail() {
 
         {/* Severity Heatmap */}
         {findingsList.length > 0 && (
-        <div style={{background: '#0a0a0a', border: '1px solid #1a1a1a', borderRadius: '12px', padding: '24px', marginBottom: '32px'}}>
-          <div style={{fontSize: '10px', color: '#CC0000', letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '20px'}}>// risk overview</div>
-          <div style={{display: 'flex', gap: '24px', alignItems: 'flex-end', height: '100px', marginBottom: '16px', borderBottom: '1px solid #1a1a1a', paddingBottom: '8px'}}>
+        <div style={{background: '#faf8f3', border: '1px solid rgba(20,20,19,0.15)', borderRadius: '2px', padding: '24px', marginBottom: '32px', boxShadow: '4px 4px 0px rgba(20,20,19,0.07)'}}>
+          <div style={{fontFamily: 'JetBrains Mono, monospace', fontSize: '10.5px', color: '#b81d24', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '20px'}}>// risk overview</div>
+          <div style={{display: 'flex', gap: '24px', alignItems: 'flex-end', height: '100px', marginBottom: '16px', borderBottom: '1px solid rgba(20,20,19,0.12)', paddingBottom: '8px'}}>
             {['critical','high','medium','low'].map(sev => {
               const count = findingsList.filter(f => f.severity === sev).length;
               const maxCount = Math.max(...['critical','high','medium','low'].map(s => findingsList.filter(f => f.severity === s).length), 1);
@@ -441,15 +443,15 @@ export default function ProjectDetail() {
               return (
                 <div key={sev} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', gap: '6px', flex: 1, height: '100%'}}>
                   <div style={{fontSize: '11px', color: SEV_COLOR[sev], fontWeight: '700'}}>{count}</div>
-                  <div style={{width: '40px', height: barH + 'px', background: SEV_COLOR[sev], borderRadius: '4px 4px 0 0', opacity: 0.85}}></div>
-                  <div style={{fontSize: '9px', color: '#555', textTransform: 'uppercase', letterSpacing: '1px'}}>{sev}</div>
+                  <div style={{width: '40px', height: barH + 'px', background: SEV_COLOR[sev], borderRadius: '2px 2px 0 0', opacity: 0.9}}></div>
+                  <div style={{fontFamily: 'JetBrains Mono, monospace', fontSize: '9px', color: '#6d6961', textTransform: 'uppercase', letterSpacing: '1px'}}>{sev}</div>
                 </div>
               );
             })}
-            <div style={{width: '1px', background: '#1a1a1a', alignSelf: 'stretch'}}></div>
+            <div style={{width: '1px', background: 'rgba(20,20,19,0.12)', alignSelf: 'stretch'}}></div>
             <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '4px', flex: 1}}>
-              <div style={{fontSize: '28px', fontWeight: '800', color: '#fff'}}>{Math.round((findingsList.filter(f=>f.severity==='critical').length*10+findingsList.filter(f=>f.severity==='high').length*7+findingsList.filter(f=>f.severity==='medium').length*4+findingsList.filter(f=>f.severity==='low').length*1)/Math.max(findingsList.length,1)*10)/10}</div>
-              <div style={{fontSize: '9px', color: '#555', textTransform: 'uppercase', letterSpacing: '1px'}}>risk score</div>
+              <div style={{fontFamily: 'Playfair Display, Georgia, serif', fontSize: '30px', fontWeight: '700', color: '#141413'}}>{Math.round((findingsList.filter(f=>f.severity==='critical').length*10+findingsList.filter(f=>f.severity==='high').length*7+findingsList.filter(f=>f.severity==='medium').length*4+findingsList.filter(f=>f.severity==='low').length*1)/Math.max(findingsList.length,1)*10)/10}</div>
+              <div style={{fontFamily: 'JetBrains Mono, monospace', fontSize: '9px', color: '#6d6961', textTransform: 'uppercase', letterSpacing: '1px'}}>risk score</div>
             </div>
           </div>
         </div>
@@ -504,7 +506,7 @@ export default function ProjectDetail() {
                 </div>
                 <div className="form-field">
                   <label className="form-label">Severity *</label>
-                  <select className="form-input" value={newFinding.severity} onChange={e => setNewFinding({...newFinding, severity: e.target.value})} style={{background: '#111', border: '1px solid #1e1e1e', color: '#fff', cursor: 'pointer'}}>
+                  <select className="form-input" value={newFinding.severity} onChange={e => setNewFinding({...newFinding, severity: e.target.value})} style={{background: '#fff', border: '1px solid rgba(20,20,19,0.2)', color: '#141413', cursor: 'pointer'}}>
                     <option>critical</option>
                     <option>high</option>
                     <option>medium</option>

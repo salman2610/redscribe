@@ -39,12 +39,14 @@ export default function EngagementMetadata({ project, onSave }: any) {
     <>
       <style>{`
         .metadata-section {
-          background: #0d0d0d; border: 1px solid #111; border-radius: 8px;
+          background: #faf8f3; border: 1px solid rgba(20,20,19,0.15); border-radius: 2px;
           padding: 24px; margin-bottom: 32px;
+          box-shadow: 4px 4px 0px rgba(20,20,19,0.07);
         }
 
         .metadata-title {
-          font-size: 14px; font-weight: 600; color: #CC0000;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 11px; font-weight: 600; color: #b81d24;
           letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px;
         }
 
@@ -58,47 +60,50 @@ export default function EngagementMetadata({ project, onSave }: any) {
         }
 
         .metadata-label {
-          font-size: 10px; color: #999; letter-spacing: 1px;
+          font-size: 10px; color: #6d6961; letter-spacing: 1px;
           text-transform: uppercase; margin-bottom: 6px; display: block;
         }
 
         .metadata-value {
-          font-size: 12px; color: #ccc;
+          font-size: 12.5px; color: #141413; font-weight: 500;
         }
 
         .form-input {
           width: 100%; padding: 8px 12px;
-          background: #080808; border: 1px solid #1a1a1a;
-          border-radius: 4px; color: #fff;
+          background: #ffffff; border: 1px solid rgba(20,20,19,0.2);
+          border-radius: 2px; color: #141413;
           font-family: 'JetBrains Mono', monospace; font-size: 12px;
         }
 
         .form-input:focus {
-          outline: none; border-color: #CC0000;
+          outline: none; border-color: #b81d24;
         }
 
         .metadata-actions {
           display: flex; gap: 8px; justify-content: flex-end;
-          padding-top: 16px; border-top: 1px solid #111;
+          padding-top: 16px; border-top: 1px solid rgba(20,20,19,0.1);
         }
 
         .btn {
-          padding: 8px 14px; border-radius: 4px; border: none;
-          font-family: 'JetBrains Mono', monospace; font-size: 10px;
+          padding: 8px 14px; border-radius: 2px; border: none;
+          font-family: 'JetBrains Mono', monospace; font-size: 11px;
           cursor: pointer; transition: all 0.2s;
         }
 
         .btn-edit {
-          background: rgba(123,47,190,0.1); color: #a855f7;
-          border: 1px solid rgba(123,47,190,0.2);
+          background: #ffffff; color: #141413;
+          border: 1px solid rgba(20,20,19,0.2);
+        }
+        .btn-edit:hover {
+          border-color: #b81d24; color: #b81d24;
         }
 
         .btn-save {
-          background: #CC0000; color: #fff; border: none;
+          background: #b81d24; color: #fff; border: none;
         }
 
         .btn-cancel {
-          background: none; border: 1px solid #1a1a1a; color: #444;
+          background: #fff; border: 1px solid rgba(20,20,19,0.2); color: #57534b;
         }
       `}</style>
 

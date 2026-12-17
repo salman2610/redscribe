@@ -54,16 +54,19 @@ body {
     0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
-/* Preserved internal app styles */
+/* Internal app paper cards */
 .stat-card, .finding-card {
-  background: rgba(255,255,255,0.03) !important;
-  border: 1px solid rgba(255,255,255,0.07) !important;
-  transition: border-color 0.2s, background 0.2s !important;
+  background: #faf8f3 !important;
+  border: 1px solid rgba(20,20,19,0.14) !important;
+  color: #141413 !important;
+  box-shadow: 3px 3px 0px rgba(20,20,19,0.06) !important;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s !important;
 }
 
 .stat-card:hover, .finding-card:hover {
-  background: rgba(255,255,255,0.05) !important;
-  border-color: rgba(204,0,0,0.2) !important;
+  background: #ffffff !important;
+  border-color: rgba(184,29,36,0.38) !important;
+  box-shadow: 5px 5px 0px rgba(184,29,36,0.12) !important;
 }
 
 /* Nav */
@@ -75,33 +78,35 @@ body {
 
 /* Inputs for internal app */
 .rs-app-input, input:not(.rs-paper-input), textarea, select {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  color: #fff;
+  background: #ffffff;
+  border: 1px solid rgba(20,20,19,0.18);
+  color: #141413;
 }
 
 input:not(.rs-paper-input):focus, textarea:focus, select:focus {
-  border-color: rgba(217, 35, 46, 0.55);
+  border-color: #b81d24;
   outline: none;
 }
 
 /* Modal overlay */
 .modal-overlay, .fm-overlay {
-  background: rgba(0,0,0,0.75) !important;
+  background: rgba(20,20,19,0.45) !important;
   backdrop-filter: blur(6px) !important;
   -webkit-backdrop-filter: blur(6px) !important;
 }
 
 .modal, .fm-modal {
-  background: rgba(10,10,10,0.97) !important;
-  border: 1px solid rgba(255,255,255,0.08) !important;
+  background: #faf8f3 !important;
+  color: #141413 !important;
+  border: 1px solid rgba(20,20,19,0.18) !important;
+  box-shadow: 10px 10px 0px rgba(20,20,19,0.16) !important;
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #0a0a0a; }
-::-webkit-scrollbar-thumb { background: rgba(217, 35, 46, 0.35); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(217, 35, 46, 0.6); }
+::-webkit-scrollbar-track { background: #f2ede4; }
+::-webkit-scrollbar-thumb { background: rgba(184, 29, 36, 0.35); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(184, 29, 36, 0.65); }
 
 /* Selection */
-::selection { background: rgba(217, 35, 46, 0.32); color: #f3efe6; }
+::selection { background: rgba(184, 29, 36, 0.22); color: #141413; }
