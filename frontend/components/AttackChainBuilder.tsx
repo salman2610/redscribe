@@ -81,41 +81,41 @@ export default function AttackChainBuilder({ projectId, findings }: { projectId:
   return (
     <>
       <style>{`
-        .acb-section { margin-bottom: 32px; }
+        .acb-section { margin-bottom: 32px; background: #faf8f3; border: 1px solid rgba(20,20,19,0.14); border-radius: 4px; padding: 24px; }
         .acb-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        .acb-title { font-size: 16px; font-weight: 600; color: #fff; }
-        .acb-add-btn { background: none; border: 1px solid #1a1a1a; color: #666; padding: 6px 14px; border-radius: 6px; font-size: 11px; cursor: pointer; }
-        .acb-add-btn:hover { border-color: #333; color: #888; }
-        .acb-new-form { background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-        .acb-input { width: 100%; background: #111; border: 1px solid #1e1e1e; color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 8px; }
-        .acb-input:focus { outline: none; border-color: #CC0000; }
-        .acb-save { background: #CC0000; color: #fff; border: none; padding: 8px 20px; border-radius: 6px; font-size: 12px; cursor: pointer; }
-        .acb-cancel { background: none; border: 1px solid #1a1a1a; color: #666; padding: 8px 16px; border-radius: 6px; font-size: 12px; cursor: pointer; margin-right: 8px; }
+        .acb-title { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 600; color: #141413; }
+        .acb-add-btn { background: #ffffff; border: 1px solid rgba(20,20,19,0.18); color: #141413; padding: 6px 14px; border-radius: 3px; font-size: 11px; font-family: 'JetBrains Mono', monospace; cursor: pointer; transition: all 0.2s; }
+        .acb-add-btn:hover { border-color: #141413; transform: translate(-1px,-1px); box-shadow: 2px 2px 0 #141413; }
+        .acb-new-form { background: #ffffff; border: 1px solid rgba(20,20,19,0.14); border-radius: 4px; padding: 16px; margin-bottom: 16px; }
+        .acb-input { width: 100%; background: #ffffff; border: 1px solid rgba(20,20,19,0.18); color: #141413; padding: 8px 12px; border-radius: 4px; font-size: 12px; margin-bottom: 8px; }
+        .acb-input:focus { outline: none; border-color: #b81d24; }
+        .acb-save { background: #b81d24; color: #fff; border: none; padding: 8px 20px; border-radius: 3px; font-size: 12px; cursor: pointer; font-weight: 600; }
+        .acb-cancel { background: #ffffff; border: 1px solid rgba(20,20,19,0.18); color: #6e6c67; padding: 8px 16px; border-radius: 3px; font-size: 12px; cursor: pointer; margin-right: 8px; }
         .acb-chains { display: flex; flex-direction: column; gap: 16px; }
-        .acb-chain { background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 8px; padding: 16px; }
+        .acb-chain { background: #ffffff; border: 1px solid rgba(20,20,19,0.14); border-radius: 4px; padding: 16px; }
         .acb-chain-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        .acb-chain-title { font-size: 13px; font-weight: 600; color: #fff; cursor: pointer; }
-        .acb-chain-title:hover { color: #CC0000; }
+        .acb-chain-title { font-size: 14px; font-weight: 600; color: #141413; cursor: pointer; }
+        .acb-chain-title:hover { color: #b81d24; }
         .acb-chain-actions { display: flex; gap: 8px; }
         .acb-steps { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
-        .acb-step { background: #111; border: 1px solid #1e1e1e; border-radius: 8px; padding: 12px 16px; min-width: 140px; max-width: 180px; position: relative; }
-        .acb-step-arrow { color: #333; font-size: 20px; padding: 0 4px; }
-        .acb-step-sev { font-size: 8px; font-weight: 700; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; display: inline-block; margin-bottom: 4px; }
-        .acb-step-title { font-size: 11px; color: #ccc; font-weight: 600; }
-        .acb-step-desc { font-size: 10px; color: #555; margin-top: 4px; }
-        .acb-step-delete { position: absolute; top: 4px; right: 4px; background: none; border: none; color: #333; cursor: pointer; font-size: 10px; }
-        .acb-step-delete:hover { color: #ef4444; }
-        .acb-add-step { background: none; border: 1px dashed #1e1e1e; color: #444; padding: 8px 16px; border-radius: 8px; font-size: 11px; cursor: pointer; min-width: 100px; }
-        .acb-add-step:hover { border-color: #333; color: #666; }
-        .acb-edit-panel { margin-top: 16px; border-top: 1px solid #1a1a1a; padding-top: 16px; }
-        .acb-step-editor { background: #111; border: 1px solid #1e1e1e; border-radius: 6px; padding: 12px; margin-bottom: 8px; }
+        .acb-step { background: #faf8f3; border: 1px solid rgba(20,20,19,0.14); border-radius: 4px; padding: 12px 16px; min-width: 140px; max-width: 180px; position: relative; }
+        .acb-step-arrow { color: #b81d24; font-size: 20px; padding: 0 6px; font-weight: 700; }
+        .acb-step-sev { font-size: 8px; font-weight: 700; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; display: inline-block; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+        .acb-step-title { font-size: 11px; color: #141413; font-weight: 600; }
+        .acb-step-desc { font-size: 10px; color: #6e6c67; margin-top: 4px; }
+        .acb-step-delete { position: absolute; top: 4px; right: 4px; background: none; border: none; color: #6e6c67; cursor: pointer; font-size: 10px; }
+        .acb-step-delete:hover { color: #b81d24; }
+        .acb-add-step { background: #faf8f3; border: 1px dashed rgba(20,20,19,0.22); color: #6e6c67; padding: 8px 16px; border-radius: 4px; font-size: 11px; cursor: pointer; min-width: 100px; }
+        .acb-add-step:hover { border-color: #141413; color: #141413; }
+        .acb-edit-panel { margin-top: 16px; border-top: 1px solid rgba(20,20,19,0.12); padding-top: 16px; }
+        .acb-step-editor { background: #faf8f3; border: 1px solid rgba(20,20,19,0.14); border-radius: 4px; padding: 12px; margin-bottom: 8px; }
         .acb-step-editor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .acb-mini-input { background: #0a0a0a; border: 1px solid #1a1a1a; color: #fff; padding: 6px 8px; border-radius: 4px; font-size: 11px; width: 100%; margin-bottom: 6px; }
-        .acb-mini-select { background: #0a0a0a; border: 1px solid #1a1a1a; color: #fff; padding: 6px 8px; border-radius: 4px; font-size: 11px; }
-        .acb-empty { color: #555; font-size: 12px; padding: 8px 0; }
-        .acb-delete-chain { background: none; border: none; color: #444; cursor: pointer; font-size: 11px; }
-        .acb-delete-chain:hover { color: #ef4444; }
-        .acb-expand-btn { background: none; border: none; color: #666; cursor: pointer; font-size: 11px; }
+        .acb-mini-input { background: #ffffff; border: 1px solid rgba(20,20,19,0.16); color: #141413; padding: 6px 8px; border-radius: 4px; font-size: 11px; width: 100%; margin-bottom: 6px; }
+        .acb-mini-select { background: #ffffff; border: 1px solid rgba(20,20,19,0.16); color: #141413; padding: 6px 8px; border-radius: 4px; font-size: 11px; }
+        .acb-empty { color: #6e6c67; font-size: 12px; padding: 8px 0; font-family: 'JetBrains Mono', monospace; }
+        .acb-delete-chain { background: none; border: none; color: #6e6c67; cursor: pointer; font-size: 11px; }
+        .acb-delete-chain:hover { color: #b81d24; }
+        .acb-expand-btn { background: none; border: none; color: #6e6c67; cursor: pointer; font-size: 11px; }
       `}</style>
 
       <div className="acb-section">

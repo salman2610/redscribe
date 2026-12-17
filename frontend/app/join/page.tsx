@@ -39,27 +39,27 @@ function JoinPageContent() {
     <>
       <style>{`
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: #050505; color: #fff; font-family: 'Inter', sans-serif; }
-        .wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-        .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 48px; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 40px 80px rgba(0,0,0,0.6); }
-        .logo { height: 40px; margin-bottom: 32px; }
-        .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,23,68,0.7); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 16px; }
-        .title { font-size: 26px; font-weight: 900; letter-spacing: -1px; margin-bottom: 10px; }
-        .sub { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.65; margin-bottom: 36px; }
-        .btn { width: 100%; background: linear-gradient(135deg, #ff1744, #990000); color: #fff; border: none; padding: 16px; font-size: 14px; font-weight: 700; cursor: pointer; border-radius: 8px; transition: all 0.3s; box-shadow: 0 8px 24px rgba(255,23,68,0.3); }
-        .btn:hover { box-shadow: 0 12px 32px rgba(255,23,68,0.5); transform: translateY(-1px); }
+        body { background: #f2ede4; color: #141413; font-family: 'Inter', sans-serif; }
+        .wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: #f2ede4; }
+        .card { background: #faf8f3; border: 1px solid rgba(20,20,19,0.18); border-radius: 2px; padding: 48px; max-width: 440px; width: 100%; text-align: center; box-shadow: 8px 8px 0px rgba(20,20,19,0.12); }
+        .logo { height: 38px; margin: 0 auto 32px; object-fit: contain; }
+        .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; color: #b81d24; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; }
+        .title { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 32px; font-weight: 700; letter-spacing: -0.5px; color: #141413; margin-bottom: 10px; }
+        .sub { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #57534b; line-height: 1.65; margin-bottom: 32px; }
+        .btn { width: 100%; background: #b81d24; color: #fff; border: none; padding: 15px; font-size: 14px; font-weight: 600; cursor: pointer; border-radius: 2px; transition: all 0.2s; box-shadow: 4px 4px 0px rgba(20,20,19,0.18); }
+        .btn:hover { background: #981219; transform: translateY(-1px); }
         .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-        .success-icon { font-size: 48px; margin-bottom: 20px; }
-        .error-msg { font-size: 13px; color: rgba(255,23,68,0.8); background: rgba(255,23,68,0.06); border: 1px solid rgba(255,23,68,0.15); border-radius: 8px; padding: 12px 16px; margin-bottom: 24px; line-height: 1.5; }
-        .link-btn { background: none; border: none; color: rgba(255,255,255,0.4); font-size: 13px; cursor: pointer; margin-top: 16px; transition: color 0.2s; text-decoration: underline; }
-        .link-btn:hover { color: rgba(255,255,255,0.7); }
-        .spinner { display: inline-block; width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.1); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; margin-bottom: 20px; }
+        .success-icon { font-size: 40px; margin-bottom: 16px; }
+        .error-msg { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #981219; background: rgba(184,29,36,0.08); border: 1px solid rgba(184,29,36,0.3); border-radius: 2px; padding: 12px 16px; margin-bottom: 24px; line-height: 1.5; }
+        .link-btn { background: none; border: none; color: #57534b; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer; margin-top: 16px; transition: color 0.2s; text-decoration: underline; }
+        .link-btn:hover { color: #b81d24; }
+        .spinner { display: inline-block; width: 22px; height: 22px; border: 2px solid rgba(20,20,19,0.15); border-top-color: #b81d24; border-radius: 50%; animation: spin 0.7s linear infinite; margin-bottom: 20px; }
         @keyframes spin { to { transform: rotate(360deg); } }
       `}</style>
 
       <div className="wrap">
         <div className="card">
-          <img src="/logo.png" alt="RedScribe" className="logo" />
+          <img src="/logo_light_trim.png" alt="RedScribe" className="logo" />
 
           {status === 'loading' && (
             <>
@@ -113,7 +113,7 @@ function JoinPageContent() {
 export default function JoinPage() {
   return (
     <Suspense fallback={
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#050505', color: '#fff' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f2ede4', color: '#57534b', fontFamily: 'JetBrains Mono, monospace', fontSize: '12px' }}>
         Loading...
       </div>
     }>

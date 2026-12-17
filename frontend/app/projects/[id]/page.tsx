@@ -2,6 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
+import {
+  Upload,
+  Sparkles,
+  FileText,
+  FileDown,
+  Plus,
+  Eye,
+  Share2,
+} from 'lucide-react';
 import { projects, findings, uploads, ai, share } from '../../lib/api';
 import FindingModal from '../../../components/FindingModal';
 import EngagementMetadata from '../../../components/EngagementMetadata';
@@ -302,17 +311,20 @@ export default function ProjectDetail() {
         .project-info h1 { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(32px, 4vw, 48px); font-weight: 700; margin: 0; color: #141413; line-height: 1; }
         .project-client { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57534b; margin-top: 10px; }
         .project-scope { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6d6961; margin-top: 4px; }
-        .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-        .action-btn { font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 9px 14px; border-radius: 2px; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(20,20,19,0.2); background: #faf8f3; color: #141413; font-weight: 500; }
-        .action-btn:hover { border-color: #b81d24; color: #b81d24; }
-        .btn-red { background: #b81d24; border: 1px solid #b81d24; color: #fff; font-weight: 600; box-shadow: 3px 3px 0px rgba(20,20,19,0.16); }
-        .btn-red:hover { background: #981219; color: #fff; }
+        .actions { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
+        .action-btn { display: inline-flex; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 9px 14px; border-radius: 2px; cursor: pointer; transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), box-shadow 0.2s, border-color 0.2s, color 0.2s, background 0.2s; border: 1px solid rgba(20,20,19,0.2); background: #faf8f3; color: #141413; font-weight: 500; box-shadow: 2px 2px 0px rgba(20,20,19,0.08); }
+        .action-btn:hover { border-color: #b81d24; color: #b81d24; transform: translateY(-2px); box-shadow: 4px 4px 0px rgba(184,29,36,0.16); }
+        .action-btn:active { transform: translateY(0); }
+        .btn-red { background: #b81d24; border: 1px solid #141413; color: #fff; font-weight: 600; box-shadow: 3px 3px 0px rgba(20,20,19,0.2); }
+        .btn-red:hover { background: #141413; border-color: #141413; color: #fff; box-shadow: 5px 5px 0px rgba(184,29,36,0.35); }
         .btn-upload { position: relative; overflow: hidden; }
         .btn-upload input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; left: 0; top: 0; }
-        .btn-ai { background: #faf8f3; color: #6d28d9; border: 1px solid rgba(109,40,217,0.3); }
-        .btn-ai:hover { background: #f5f3ff; border-color: #6d28d9; color: #6d28d9; }
-        .btn-summary { background: #faf8f3; color: #15803d; border: 1px solid rgba(21,128,61,0.3); }
-        .btn-summary:hover { background: #f0fdf4; border-color: #15803d; color: #15803d; }
+        .btn-ai { background: #faf8f3; color: #6d28d9; border: 1px solid rgba(109,40,217,0.35); }
+        .btn-ai:hover { background: #6d28d9; border-color: #6d28d9; color: #fff; box-shadow: 4px 4px 0px rgba(109,40,217,0.22); }
+        .btn-summary { background: #faf8f3; color: #15803d; border: 1px solid rgba(21,128,61,0.35); }
+        .btn-summary:hover { background: #15803d; border-color: #15803d; color: #fff; box-shadow: 4px 4px 0px rgba(21,128,61,0.22); }
+        .btn-preview { background: #faf8f3; color: #1d4ed8; border: 1px solid rgba(29,78,216,0.35); }
+        .btn-preview:hover { background: #1d4ed8; border-color: #1d4ed8; color: #fff; box-shadow: 4px 4px 0px rgba(29,78,216,0.22); }
         .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
         .stat-card { background: #faf8f3; border: 1px solid rgba(20,20,19,0.15); border-radius: 2px; padding: 20px; }
         .stat-number { font-family: 'Playfair Display', Georgia, serif; font-size: 32px; font-weight: 700; color: #141413; line-height: 1; }
@@ -379,37 +391,47 @@ export default function ProjectDetail() {
           </div>
           <div className="actions">
             <label className="action-btn btn-upload">
-              {uploading ? '⏳' : '📁'} Nmap XML
+              <Upload className="h-3.5 w-3.5" />
+              <span>{uploading ? 'Uploading...' : 'Nmap XML'}</span>
               <input type="file" accept=".xml" onChange={e => handleUpload(e, 'nmap')} disabled={uploading} />
             </label>
             <label className="action-btn btn-upload">
-              {uploading ? '⏳' : '📁'} Burp XML
+              <Upload className="h-3.5 w-3.5" />
+              <span>{uploading ? 'Uploading...' : 'Burp XML'}</span>
               <input type="file" accept=".xml" onChange={e => handleUpload(e, 'burp')} disabled={uploading} />
             </label>
             <label className="action-btn btn-upload">
-              {uploading ? '⏳' : '📁'} Nessus
+              <Upload className="h-3.5 w-3.5" />
+              <span>{uploading ? 'Uploading...' : 'Nessus'}</span>
               <input type="file" accept=".nessus" onChange={e => handleUpload(e, 'nessus')} disabled={uploading} />
             </label>
             <button className="action-btn btn-ai" onClick={handleEnrichAll} disabled={enrichingAll}>
-              {enrichingAll ? '⏳' : '🤖'} AI Enrich All
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>{enrichingAll ? 'Enriching...' : 'AI Enrich All'}</span>
             </button>
             <button className="action-btn btn-summary" onClick={handleSummary} disabled={loadingSummary}>
-              {loadingSummary ? '⏳' : '📝'} Exec Summary
+              <FileText className="h-3.5 w-3.5" />
+              <span>{loadingSummary ? 'Drafting...' : 'Exec Summary'}</span>
             </button>
             <button className="action-btn btn-red" onClick={handleDownloadPDF}>
-              📄 Export PDF
+              <FileDown className="h-3.5 w-3.5" />
+              <span>Export PDF</span>
             </button>
             <button className="action-btn btn-red" onClick={handleDownloadDocx}>
-              📝 Export DOCX
+              <FileDown className="h-3.5 w-3.5" />
+              <span>Export DOCX</span>
             </button>
             <button className="action-btn btn-red" onClick={() => setShowNewFinding(true)}>
-              + New Finding
+              <Plus className="h-3.5 w-3.5" />
+              <span>New Finding</span>
             </button>
-            <button className="action-btn" onClick={() => router.push(`/projects/${projectId}/preview`)} style={{background: "rgba(59,130,246,0.1)", color: "#3b82f6", border: "1px solid rgba(59,130,246,0.2)"}}>
-              👁 Preview Report
+            <button className="action-btn btn-preview" onClick={() => router.push(`/projects/${projectId}/preview`)}>
+              <Eye className="h-3.5 w-3.5" />
+              <span>Preview Report</span>
             </button>
-            <button className="action-btn" onClick={handleOpenSharePanel} style={{background: "rgba(34,197,94,0.1)", color: "#22c55e", border: "1px solid rgba(34,197,94,0.2)"}}>
-              🔗 Share
+            <button className="action-btn btn-summary" onClick={handleOpenSharePanel}>
+              <Share2 className="h-3.5 w-3.5" />
+              <span>Share</span>
             </button>
           </div>
         </div>

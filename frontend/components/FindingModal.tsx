@@ -133,42 +133,49 @@ export default function FindingModal({ finding, onClose, onSave }: any) {
   return (
     <>
       <style>{`
-        .fm-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 300; padding: 24px; }
-        .fm-modal { background: #0d0d0d; border: 1px solid #1a1a1a; border-radius: 12px; padding: 36px; width: 100%; max-width: 760px; max-height: 88vh; overflow-y: auto; }
+        .fm-overlay { position: fixed; inset: 0; background: rgba(20,20,19,0.45); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 300; padding: 24px; }
+        .fm-modal { background: #faf8f3; border: 1px solid rgba(20,20,19,0.16); border-radius: 6px; padding: 36px; width: 100%; max-width: 760px; max-height: 88vh; overflow-y: auto; color: #141413; box-shadow: 0 24px 60px rgba(20,20,19,0.18); }
         .fm-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
-        .fm-title { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px; }
-        .fm-close { background: none; border: none; color: #444; font-size: 20px; cursor: pointer; }
-        .fm-sev { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
-        .fm-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-        .fm-meta-item { font-size: 11px; color: #666; }
-        .fm-meta-item span { color: #888; }
+        .fm-title { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 600; color: #141413; margin-bottom: 8px; line-height: 1.2; }
+        .fm-close { background: none; border: none; color: #6e6c67; font-size: 22px; cursor: pointer; transition: color 0.15s; }
+        .fm-close:hover { color: #b81d24; }
+        .fm-sev { display: inline-block; padding: 4px 10px; border-radius: 3px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+        .fm-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(20,20,19,0.1); }
+        .fm-meta-item { font-size: 11px; color: #6e6c67; font-family: 'JetBrains Mono', monospace; }
+        .fm-meta-item span { color: #141413; font-weight: 600; }
         .fm-section { margin-bottom: 20px; }
-        .fm-section-label { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 600; }
-        .fm-section-content { font-size: 13px; color: #ccc; line-height: 1.7; }
-        .fm-evidence-box { background: #070707; border: 1px solid #1a1a1a; border-radius: 6px; padding: 12px; font-size: 12px; color: #888; font-family: monospace; white-space: pre-wrap; overflow-x: auto; }
-        .fm-footer { display: flex; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid #1a1a1a; }
-        .fm-btn { padding: 10px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; }
-        .fm-btn-edit { background: #1a1a1a; color: #ccc; border: 1px solid #333; }
-        .fm-btn-save { background: #CC0000; color: #fff; }
-        .fm-btn-delete { background: none; color: #666; border: 1px solid #1a1a1a; margin-left: auto; }
-        .fm-btn-cancel { background: none; color: #666; border: 1px solid #1a1a1a; }
-        .fm-input { width: 100%; background: #111; border: 1px solid #1e1e1e; color: #fff; padding: 10px 14px; border-radius: 6px; font-family: monospace; font-size: 13px; margin-top: 4px; box-sizing: border-box; }
-        .fm-input:focus { outline: none; border-color: #CC0000; }
-        .fm-label { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-top: 16px; display: block; }
+        .fm-section-label { font-size: 10px; color: #6e6c67; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 8px; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+        .fm-section-content { font-size: 14px; color: #2b2b29; line-height: 1.7; }
+        .fm-evidence-box { background: #ffffff; border: 1px solid rgba(20,20,19,0.14); border-radius: 4px; padding: 14px; font-size: 12px; color: #141413; font-family: 'JetBrains Mono', monospace; white-space: pre-wrap; overflow-x: auto; }
+        .fm-footer { display: flex; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(20,20,19,0.12); }
+        .fm-btn { padding: 10px 20px; border-radius: 3px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; font-family: 'JetBrains Mono', monospace; transition: all 0.2s cubic-bezier(0.22,1,0.36,1); }
+        .fm-btn-edit { background: #ffffff; color: #141413; border: 1px solid rgba(20,20,19,0.18); }
+        .fm-btn-edit:hover { border-color: #141413; transform: translate(-1px,-1px); box-shadow: 2px 2px 0 #141413; }
+        .fm-btn-save { background: #b81d24; color: #fff; }
+        .fm-btn-save:hover { background: #99171d; transform: translate(-1px,-1px); box-shadow: 3px 3px 0 #141413; }
+        .fm-btn-delete { background: #ffffff; color: #b81d24; border: 1px solid rgba(184,29,36,0.28); margin-left: auto; }
+        .fm-btn-delete:hover { background: rgba(184,29,36,0.08); }
+        .fm-btn-cancel { background: #ffffff; color: #6e6c67; border: 1px solid rgba(20,20,19,0.16); }
+        .fm-btn-cancel:hover { color: #141413; border-color: #141413; }
+        .fm-input { width: 100%; background: #ffffff; border: 1px solid rgba(20,20,19,0.18); color: #141413; padding: 10px 14px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-top: 4px; box-sizing: border-box; }
+        .fm-input:focus { outline: none; border-color: #b81d24; }
+        .fm-label { font-size: 10px; color: #6e6c67; text-transform: uppercase; letter-spacing: 0.14em; margin-top: 16px; display: block; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
         .fm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .fm-grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-        .ev-upload { border: 1px dashed #2a2a2a; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+        .ev-upload { border: 1px dashed rgba(20,20,19,0.22); background: #f2ede4; border-radius: 4px; padding: 16px; margin-bottom: 16px; }
         .ev-upload-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
-        .ev-caption { flex: 1; background: #111; border: 1px solid #1e1e1e; color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 12px; }
-        .ev-upload-btn { position: relative; background: #1a1a1a; color: #888; border: 1px solid #333; padding: 8px 16px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+        .ev-caption { flex: 1; background: #ffffff; border: 1px solid rgba(20,20,19,0.16); color: #141413; padding: 8px 12px; border-radius: 4px; font-size: 12px; }
+        .ev-upload-btn { position: relative; background: #ffffff; color: #141413; border: 1px solid rgba(20,20,19,0.2); padding: 8px 16px; border-radius: 4px; font-size: 12px; cursor: pointer; font-weight: 600; }
+        .ev-upload-btn:hover { border-color: #b81d24; color: #b81d24; }
         .ev-upload-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
         .ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-top: 12px; }
-        .ev-item { background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 8px; overflow: hidden; }
+        .ev-item { background: #ffffff; border: 1px solid rgba(20,20,19,0.14); border-radius: 4px; overflow: hidden; }
         .ev-img { width: 100%; height: 100px; object-fit: cover; display: block; }
         .ev-file { display: flex; align-items: center; justify-content: center; height: 100px; font-size: 32px; }
-        .ev-caption-text { font-size: 10px; color: #666; padding: 6px 8px; }
-        .ev-delete { width: 100%; background: none; border: none; border-top: 1px solid #1a1a1a; color: #ef4444; padding: 6px; font-size: 11px; cursor: pointer; }
-        .divider { border: none; border-top: 1px solid #1a1a1a; margin: 24px 0; }
+        .ev-caption-text { font-size: 10px; color: #6e6c67; padding: 6px 8px; }
+        .ev-delete { width: 100%; background: none; border: none; border-top: 1px solid rgba(20,20,19,0.1); color: #b81d24; padding: 6px; font-size: 11px; cursor: pointer; }
+        .ev-delete:hover { background: rgba(184,29,36,0.06); }
+        .divider { border: none; border-top: 1px solid rgba(20,20,19,0.12); margin: 24px 0; }
       `}</style>
 
       <div className="fm-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>

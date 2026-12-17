@@ -42,26 +42,27 @@ export default function AssetManager({ projectId }: { projectId: string }) {
   return (
     <>
       <style>{`
-        .am-section { margin-bottom: 32px; }
+        .am-section { margin-bottom: 32px; background: #faf8f3; border: 1px solid rgba(20,20,19,0.14); border-radius: 4px; padding: 24px; }
         .am-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        .am-title { font-size: 16px; font-weight: 600; color: #fff; }
-        .am-add-btn { background: none; border: 1px solid #1a1a1a; color: #666; padding: 6px 14px; border-radius: 6px; font-size: 11px; cursor: pointer; }
-        .am-add-btn:hover { border-color: #333; color: #888; }
+        .am-title { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 600; color: #141413; }
+        .am-add-btn { background: #ffffff; border: 1px solid rgba(20,20,19,0.18); color: #141413; padding: 6px 14px; border-radius: 3px; font-size: 11px; font-family: 'JetBrains Mono', monospace; cursor: pointer; transition: all 0.2s; }
+        .am-add-btn:hover { border-color: #141413; transform: translate(-1px,-1px); box-shadow: 2px 2px 0 #141413; }
         .am-table { width: 100%; border-collapse: collapse; }
-        .am-table th { font-size: 9px; color: #555; text-transform: uppercase; letter-spacing: 1px; padding: 8px 12px; text-align: left; border-bottom: 1px solid #1a1a1a; }
-        .am-table td { font-size: 12px; color: #ccc; padding: 12px; border-bottom: 1px solid #111; font-family: monospace; }
-        .am-table tr:hover td { background: #111; }
-        .am-tag { display: inline-block; background: #1a1a1a; color: #666; padding: 2px 6px; border-radius: 3px; font-size: 10px; margin: 2px; }
-        .am-delete { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 12px; opacity: 0.5; }
+        .am-table th { font-size: 9px; color: #6e6c67; text-transform: uppercase; letter-spacing: 0.12em; padding: 8px 12px; text-align: left; border-bottom: 1px solid rgba(20,20,19,0.12); font-family: 'JetBrains Mono', monospace; }
+        .am-table td { font-size: 12px; color: #141413; padding: 12px; border-bottom: 1px solid rgba(20,20,19,0.08); font-family: 'JetBrains Mono', monospace; }
+        .am-table tr:hover td { background: rgba(20,20,19,0.02); }
+        .am-tag { display: inline-block; background: #f2ede4; border: 1px solid rgba(20,20,19,0.12); color: #141413; padding: 2px 6px; border-radius: 3px; font-size: 10px; margin: 2px; }
+        .am-delete { background: none; border: none; color: #b81d24; cursor: pointer; font-size: 12px; opacity: 0.7; }
         .am-delete:hover { opacity: 1; }
-        .am-form { background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+        .am-form { background: #ffffff; border: 1px solid rgba(20,20,19,0.14); border-radius: 4px; padding: 20px; margin-bottom: 16px; }
         .am-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-        .am-input { width: 100%; background: #111; border: 1px solid #1e1e1e; color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 12px; font-family: monospace; }
-        .am-input:focus { outline: none; border-color: #CC0000; }
-        .am-label { font-size: 9px; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; display: block; }
-        .am-save { background: #CC0000; color: #fff; border: none; padding: 8px 20px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600; }
-        .am-cancel { background: none; border: 1px solid #1a1a1a; color: #666; padding: 8px 16px; border-radius: 6px; font-size: 12px; cursor: pointer; margin-right: 8px; }
-        .am-empty { color: #555; font-size: 12px; padding: 16px 0; }
+        .am-input { width: 100%; background: #ffffff; border: 1px solid rgba(20,20,19,0.18); color: #141413; padding: 8px 12px; border-radius: 4px; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+        .am-input:focus { outline: none; border-color: #b81d24; }
+        .am-label { font-size: 9px; color: #6e6c67; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 4px; display: block; font-family: 'JetBrains Mono', monospace; }
+        .am-save { background: #b81d24; color: #fff; border: none; padding: 8px 20px; border-radius: 3px; font-size: 12px; cursor: pointer; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+        .am-save:hover { background: #99171d; }
+        .am-cancel { background: #ffffff; border: 1px solid rgba(20,20,19,0.18); color: #6e6c67; padding: 8px 16px; border-radius: 3px; font-size: 12px; cursor: pointer; margin-right: 8px; }
+        .am-empty { color: #6e6c67; font-size: 12px; padding: 16px 0; font-family: 'JetBrains Mono', monospace; }
       `}</style>
 
       <div className="am-section">

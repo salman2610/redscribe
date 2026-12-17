@@ -40,79 +40,87 @@ export default function TemplateGallery({ onSelect, onClose }: any) {
       <style>{`
         .gallery-overlay {
           position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-          background: rgba(0,0,0,0.7); display: flex; align-items: center;
-          justify-content: center; z-index: 1000; backdrop-filter: blur(2px);
+          background: rgba(20,20,19,0.45); display: flex; align-items: center;
+          justify-content: center; z-index: 1000; backdrop-filter: blur(4px);
         }
 
         .gallery-modal {
-          background: #0d0d0d; border: 1px solid #1a1a1a; border-radius: 12px;
+          background: #faf8f3; border: 1px solid rgba(20,20,19,0.16); border-radius: 6px;
           width: 90%; max-width: 900px; max-height: 80vh; overflow: hidden;
-          display: flex; flex-direction: column;
+          display: flex; flex-direction: column; color: #141413;
+          box-shadow: 0 24px 60px rgba(20,20,19,0.18);
         }
 
         .gallery-header {
-          padding: 20px; border-bottom: 1px solid #111;
+          padding: 20px 24px; border-bottom: 1px solid rgba(20,20,19,0.1);
           display: flex; justify-content: space-between; align-items: center;
         }
 
         .gallery-title {
-          font-size: 16px; font-weight: 600; color: #fff;
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: 20px; font-weight: 600; color: #141413;
         }
 
         .gallery-close {
-          background: none; border: none; color: #444; font-size: 24px;
-          cursor: pointer;
+          background: none; border: none; color: #6e6c67; font-size: 24px;
+          cursor: pointer; transition: color 0.15s;
         }
+        .gallery-close:hover { color: #b81d24; }
 
         .gallery-filters {
-          padding: 16px; border-bottom: 1px solid #111;
-          display: flex; gap: 8px; flex-wrap: wrap;
+          padding: 14px 24px; border-bottom: 1px solid rgba(20,20,19,0.1);
+          display: flex; gap: 8px; flex-wrap: wrap; background: #f2ede4;
         }
 
         .filter-btn {
-          padding: 6px 12px; border-radius: 4px; border: 1px solid #1a1a1a;
-          background: none; color: #666; font-size: 11px; cursor: pointer;
+          padding: 6px 12px; border-radius: 3px; border: 1px solid rgba(20,20,19,0.16);
+          background: #ffffff; color: #6e6c67; font-size: 11px; cursor: pointer;
           transition: all 0.2s; font-family: 'JetBrains Mono', monospace;
         }
+        .filter-btn:hover { border-color: #141413; color: #141413; }
 
         .filter-btn.active {
-          background: #CC0000; color: #fff; border-color: #CC0000;
+          background: #b81d24; color: #fff; border-color: #b81d24;
         }
 
         .gallery-content {
-          overflow-y: auto; flex: 1; padding: 16px;
+          overflow-y: auto; flex: 1; padding: 20px 24px;
           display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-          gap: 12px;
+          gap: 14px;
         }
 
         .template-card {
-          background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 8px;
-          padding: 16px; cursor: pointer; transition: all 0.2s;
+          background: #ffffff; border: 1px solid rgba(20,20,19,0.14); border-radius: 4px;
+          padding: 16px; cursor: pointer; transition: all 0.2s cubic-bezier(0.22,1,0.36,1);
         }
 
         .template-card:hover {
-          background: #111; border-color: #333;
+          border-color: #141413; transform: translate(-2px,-2px);
+          box-shadow: 3px 3px 0 #141413;
         }
 
         .template-severity {
           display: inline-block; padding: 3px 8px; border-radius: 3px;
-          font-size: 9px; font-weight: 600; text-transform: uppercase;
-          margin-bottom: 8px;
+          font-size: 9px; font-weight: 700; text-transform: uppercase;
+          margin-bottom: 8px; font-family: 'JetBrains Mono', monospace;
         }
 
         .template-title {
-          font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 4px;
+          font-size: 14px; font-weight: 600; color: #141413; margin-bottom: 6px;
         }
 
         .template-meta {
-          font-size: 10px; color: #666; display: flex; gap: 8px; flex-wrap: wrap;
+          font-size: 10px; color: #6e6c67; display: flex; gap: 8px; flex-wrap: wrap;
+          font-family: 'JetBrains Mono', monospace;
         }
 
         .template-select {
-          margin-top: 12px; padding: 8px 12px; background: #CC0000;
-          color: #fff; border: none; border-radius: 4px; font-size: 10px;
+          margin-top: 12px; padding: 8px 12px; background: #b81d24;
+          color: #fff; border: none; border-radius: 3px; font-size: 10px;
           cursor: pointer; width: 100%; font-weight: 600;
+          font-family: 'JetBrains Mono', monospace; transition: background 0.15s;
         }
+        .template-select:hover { background: #99171d; }
       `}</style>
 
       <div className="gallery-overlay" onClick={onClose}>

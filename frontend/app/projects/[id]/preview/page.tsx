@@ -76,14 +76,14 @@ export default function ReportPreview() {
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body { font-family: Arial, sans-serif; background: #fff; color: #111; font-size: 13px; line-height: 1.6; padding: 32px; }
-      .cover { background: #080808; color: #fff; padding: 40px; border-radius: 8px; margin-bottom: 32px; }
-      .cover-logo { font-size: 20px; font-weight: 700; margin-bottom: 24px; }
-      .cover-logo span { color: #BB2649; }
-      .cover-title { font-size: 36px; font-weight: 800; margin-bottom: 8px; }
-      .cover-client { font-size: 14px; color: #666; margin-bottom: 24px; }
-      .cover-stats { display: flex; gap: 32px; }
-      .stat-num { font-size: 28px; font-weight: 700; }
-      .stat-label { font-size: 9px; color: #555; letter-spacing: 2px; text-transform: uppercase; }
+      .cover { background: #FAF8F3; color: #141413; padding: 40px; border: 1px solid rgba(20,20,19,0.16); border-left: 6px solid #B81D24; border-radius: 2px; margin-bottom: 32px; }
+      .cover-logo { font-size: 18px; font-weight: 700; margin-bottom: 24px; letter-spacing: -0.02em; }
+      .cover-logo span { color: #B81D24; }
+      .cover-title { font-family: Georgia, serif; font-style: italic; font-size: 38px; font-weight: 700; margin-bottom: 8px; }
+      .cover-client { font-size: 13px; color: #57534b; margin-bottom: 24px; font-family: monospace; }
+      .cover-stats { display: flex; gap: 32px; border-top: 1px solid rgba(20,20,19,0.12); padding-top: 18px; }
+      .stat-num { font-size: 28px; font-weight: 700; color: #141413; }
+      .stat-label { font-size: 9px; color: #6d6961; letter-spacing: 2px; text-transform: uppercase; }
       .section { margin-bottom: 32px; }
       .section-title { font-size: 10px; color: #BB2649; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; font-weight: 600; }
       .risk-row { display: flex; gap: 8px; margin-bottom: 24px; }
@@ -106,7 +106,7 @@ export default function ReportPreview() {
       <div class="cover-title">${project?.name || ''}</div>
       <div class="cover-client">${project?.client_name || ''}</div>
       <div class="cover-stats">
-        <div><div class="stat-num" style="color:#fff">${findingsList.length}</div><div class="stat-label">Total</div></div>
+        <div><div class="stat-num">${findingsList.length}</div><div class="stat-label">Total</div></div>
         <div><div class="stat-num" style="color:#ef4444">${counts.critical}</div><div class="stat-label">Critical</div></div>
         <div><div class="stat-num" style="color:#f97316">${counts.high}</div><div class="stat-label">High</div></div>
         <div><div class="stat-num" style="color:#eab308">${counts.medium}</div><div class="stat-label">Medium</div></div>
@@ -148,36 +148,39 @@ export default function ReportPreview() {
     </div>
   `;
 
-  if (loading) return <div style={{padding: '24px', color: '#fff', background: '#0d0d0d', minHeight: '100vh'}}>Loading...</div>;
+  if (loading) return <div style={{padding: '40px', color: '#57534b', background: '#f2ede4', minHeight: '100vh', fontFamily: 'JetBrains Mono, monospace', fontSize: '12px'}}>Loading preview...</div>;
 
   return (
     <>
       <style>{`
         * { box-sizing: border-box; }
-        body { margin: 0; background: #0d0d0d; }
+        body { margin: 0; background: #f2ede4; color: #141413; font-family: 'Inter', sans-serif; }
         .preview-layout { display: flex; height: 100vh; overflow: hidden; }
-        .left-panel { width: 300px; min-width: 300px; background: #0a0a0a; border-right: 1px solid #1a1a1a; display: flex; flex-direction: column; overflow: hidden; }
-        .left-header { padding: 16px; border-bottom: 1px solid #1a1a1a; display: flex; align-items: center; justify-content: space-between; }
-        .left-title { font-size: 11px; color: #CC0000; letter-spacing: 3px; text-transform: uppercase; }
-        .back-btn { background: none; border: 1px solid #1a1a1a; color: #666; padding: 6px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+        .left-panel { width: 290px; min-width: 290px; background: #ece7dc; border-right: 1px solid rgba(20,20,19,0.14); display: flex; flex-direction: column; overflow: hidden; }
+        .left-header { padding: 16px; border-bottom: 1px solid rgba(20,20,19,0.12); display: flex; align-items: center; justify-content: space-between; }
+        .left-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #b81d24; letter-spacing: 2px; text-transform: uppercase; }
+        .back-btn { background: #faf8f3; border: 1px solid rgba(20,20,19,0.2); color: #141413; padding: 6px 12px; border-radius: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; cursor: pointer; transition: all 0.2s; }
+        .back-btn:hover { border-color: #b81d24; color: #b81d24; }
         .findings-list { overflow-y: auto; flex: 1; }
-        .finding-item { padding: 12px 16px; border-bottom: 1px solid #111; cursor: pointer; transition: background 0.15s; }
-        .finding-item:hover { background: #111; }
-        .finding-item.active { background: #130000; border-left: 3px solid #CC0000; }
-        .finding-sev { font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; display: inline-block; margin-bottom: 4px; }
-        .finding-name { font-size: 12px; color: #ccc; font-weight: 500; }
-        .editor-panel { width: 380px; min-width: 380px; display: flex; flex-direction: column; overflow: hidden; background: #0d0d0d; border-right: 1px solid #1a1a1a; }
-        .editor-header { padding: 16px; border-bottom: 1px solid #1a1a1a; display: flex; align-items: center; justify-content: space-between; }
-        .editor-title { font-size: 13px; color: #fff; font-weight: 600; }
-        .save-btn { background: #CC0000; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600; }
+        .finding-item { padding: 14px 16px; border-bottom: 1px solid rgba(20,20,19,0.08); cursor: pointer; transition: background 0.15s; }
+        .finding-item:hover { background: #faf8f3; }
+        .finding-item.active { background: #faf8f3; border-left: 3px solid #b81d24; }
+        .finding-sev { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 2px 6px; border-radius: 2px; display: inline-block; margin-bottom: 5px; }
+        .finding-name { font-size: 12.5px; color: #141413; font-weight: 600; }
+        .editor-panel { width: 390px; min-width: 390px; display: flex; flex-direction: column; overflow: hidden; background: #f2ede4; border-right: 1px solid rgba(20,20,19,0.14); }
+        .editor-header { padding: 16px 20px; border-bottom: 1px solid rgba(20,20,19,0.12); display: flex; align-items: center; justify-content: space-between; background: #faf8f3; }
+        .editor-title { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 20px; color: #141413; font-weight: 700; }
+        .save-btn { background: #b81d24; color: #fff; border: none; padding: 8px 18px; border-radius: 2px; font-size: 12px; cursor: pointer; font-weight: 600; box-shadow: 3px 3px 0px rgba(20,20,19,0.18); transition: all 0.2s; }
+        .save-btn:hover { background: #981219; }
+        .save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
         .editor-body { overflow-y: auto; flex: 1; padding: 20px; }
         .field-group { margin-bottom: 16px; }
-        .field-label { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; display: block; }
-        .field-input { width: 100%; background: #111; border: 1px solid #1e1e1e; color: #fff; padding: 10px 12px; border-radius: 6px; font-size: 12px; font-family: monospace; resize: vertical; }
-        .field-input:focus { outline: none; border-color: #CC0000; }
-        .sev-select { background: #111; border: 1px solid #1e1e1e; color: #fff; padding: 10px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; width: 100%; }
-        .right-panel { flex: 1; overflow-y: auto; background: #f5f5f5; }
-        .no-finding { padding: 24px; color: #555; font-size: 13px; text-align: center; margin-top: 40px; }
+        .field-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #57534b; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; display: block; font-weight: 500; }
+        .field-input { width: 100%; background: #ffffff; border: 1px solid rgba(20,20,19,0.2); color: #141413; padding: 10px 12px; border-radius: 2px; font-size: 12px; font-family: 'JetBrains Mono', monospace; resize: vertical; }
+        .field-input:focus { outline: none; border-color: #b81d24; }
+        .sev-select { background: #ffffff; border: 1px solid rgba(20,20,19,0.2); color: #141413; padding: 10px 12px; border-radius: 2px; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer; width: 100%; }
+        .right-panel { flex: 1; overflow-y: auto; background: #e8e2d7; padding: 24px; }
+        .no-finding { padding: 24px; color: #6d6961; font-family: 'JetBrains Mono', monospace; font-size: 12px; text-align: center; margin-top: 40px; }
       `}</style>
 
       <div className="preview-layout">
